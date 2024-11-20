@@ -47,7 +47,16 @@ There are several types of barriers, and all have different effects on the playe
 **Types of powerups:** Several types of powerups that will affect the game and the player differently, such as shields, missiles, clock and a superstar.
 
 ## Design patterns and consequences:
-?
+
+**Factory Pattern** -
+
+**Observer Pattern** -
+
+**State Pattern** -
+
+**Strategy Pattern** -
+
+**Component Pattern** -
 
 ## Unit tests:
 1) **Player's movement:** checks if the player correctly moves left or right;
