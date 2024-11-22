@@ -1,4 +1,4 @@
 package com.SofiaMiguel9.projeto;
 
-public class Walls {
+public class FallingElementFactory {
 }
