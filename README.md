@@ -1,4 +1,7 @@
+# LDTS - TURMA 12, GRUPO 6
 # **Soltem a parede**
+
+
 
 ### This project was developed by:
 
@@ -8,6 +11,7 @@ up202006475 Miguel Neri
 
 up201907520 Sofia Miguel Coutinho
 
+---
 ## table of contents
 1. **Introduction**
 2. **List of features**
@@ -15,13 +19,15 @@ up201907520 Sofia Miguel Coutinho
 4. **Design patterns and consequences**
 5. **Unit Tests**
 
+---
 ## Introduction
-Our project consists in a game where the user controls a character that can only move horizontally, and the main objetive is to avoid a set of barriers that keep moving towards the player. 
+>Our project consists in a game where the user controls a character that can only move horizontally, and the main objetive is to avoid a set of barriers that keep moving towards the player. 
+>
+>The game is ruled by a timer, and it ends when it reaches zero. The time decreases as the game is running and when a barrier is hit. On the other hand, if the player successfully avoids the barrier, the time increases. 
+>
+>There are several types of barriers, and all have different effects on the player and timer. The player can also pick up random powerups that spawn to facilitate the game.
 
-The game is ruled by a timer, and it ends when it reaches zero. The time decreases as the game is running and when a barrier is hit. On the other hand, if the player successfully avoids the barrier, the time increases. 
-
-There are several types of barriers, and all have different effects on the player and timer. The player can also pick up random powerups that spawn to facilitate the game.
-
+---
 ## List of features
 
 **Preferences**: The user can change its preferences.
@@ -40,6 +46,7 @@ There are several types of barriers, and all have different effects on the playe
 
 **Score**: Counts the number of barriers successfully avoided by the player.
 
+---
 ## Planned features:
 
 **Types of barriers:** Several types of barriers that will affect the game and the player differently. For example: a barrier that inverts the player's movement.
@@ -51,7 +58,7 @@ There are several types of barriers, and all have different effects on the playe
 ![Mockup-Barrier Hit](images/Mockup-3.png)
 ![Mockup-Game Over](images/Mockup-4.png)
 ![Mockup-Main Menu](images/Mockup-5.png)
-
+---
 ## Design patterns and consequences:
 
 **MCV Pattern** Organizes the application into three distinct parts to improve separation of concerns and facilitate maintenance.
@@ -66,6 +73,8 @@ There are several types of barriers, and all have different effects on the playe
 
 ![Class Uml with Patterns](images/ldts.uml.png)                                                                                            
 
+
+---
 ## Unit tests:
 1) **Player's movement:** checks if the player correctly moves left or right;
 
@@ -77,16 +86,12 @@ There are several types of barriers, and all have different effects on the playe
 - checks if the timer is affected when a barrier hits the player;
 - checks if the timer is affected when a player successfully avoids a barrier;
 
-4) **Effects of powerups:** checks if the different types of powerups work correctly;
+
+4) **Timer:** checks if the time is decreasing correctly throughout the game;
 
 
-5) **Timer:** checks if the time is decreasing correctly throughout the game;
+5) **Score:** checks if the score increases correctly if a player successfully avoids a barrier;
 
 
-6) **Score:** checks if the score increases correctly if a player successfully avoids a barrier;
-
-
-7) **Barriers' effect on the player:** checks if the different types of barriers affect the player accordingly;
-
-
-8) **End of game:** checks if, when the timer reaches zero, the game ends successfully.
+*Coverage Report*
+![img.png](img.png)
