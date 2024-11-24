@@ -46,6 +46,12 @@ There are several types of barriers, and all have different effects on the playe
 
 **Types of powerups:** Several types of powerups that will affect the game and the player differently, such as shields, missiles, clock and a superstar.
 
+![Mockup-Game Started](images/Mockup-1.png)
+![Mockup-Barrier Passed](images/Mockup-2.png)
+![Mockup-Barrier Hit](images/Mockup-3.png)
+![Mockup-Game Over](images/Mockup-4.png)
+![Mockup-Main Menu](images/Mockup-5.png)
+
 ## Design patterns and consequences:
 
 **MCV Pattern** Organizes the application into three distinct parts to improve separation of concerns and facilitate maintenance.
@@ -57,7 +63,8 @@ There are several types of barriers, and all have different effects on the playe
 **State Pattern** - Manages changes in game behavior based on the current state (menu, playing, game over).
 
 **Component Pattern** - Allows for the creation of objects composed of modular and reusable components (movement, effects, etc.), enhancing flexibility and maintenance.
-                                                                                             
+
+![Class Uml with Patterns](images/ldts.uml.png)                                                                                            
 
 ## Unit tests:
 1) **Player's movement:** checks if the player correctly moves left or right;
