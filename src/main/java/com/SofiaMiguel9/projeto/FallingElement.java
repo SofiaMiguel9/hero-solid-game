@@ -1,21 +1,10 @@
 package com.SofiaMiguel9.projeto;
 
-public abstract class FallingElement {
-    protected int x;
-    protected int y;
-    protected int speed;
+public interface FallingElement {
+    void update();
+    void draw();
 
-    public FallingElement(int x, int y, int speed){
-        this.x = x;
-        this.y = y;
-        this.speed = speed;
-    }
+    Position getPosition();
 
-    public int getY() {
-        return y;
-    }
-
-    public int getX() {
-        return x;
-    }
+    boolean CollidesWith(Player player);
 }
