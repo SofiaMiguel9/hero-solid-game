@@ -11,4 +11,12 @@ public class Score {
         return score;
     }
 
+    public void increaseScore(int points){
+        this.score += points;
+    }
+
+    public void resetScore(){
+        this.score = 0;
+    }
+
 }

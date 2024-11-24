@@ -1,19 +1,30 @@
 package com.SofiaMiguel9.projeto;
 
 public class Player {
-    private int x;
-    //player only moves in x-axis with a fixed y position
+    private Position position;
 
-    public Player(int x){
-        this.x = x;
+    public Player(int x, int y) {
+        this.position = new Position(x, y);
+    }
+
+    public void moveLeft() {
+        position.move(-1, 0);
+    }
+
+    public void moveRight() {
+        position.move(1, 0);
     }
 
     public int getX() {
-        return x;
+        return position.getX();
     }
 
-    public void draw(){
+    public int getY() {
+        return position.getY();
+    }
 
+    public Position getPosition(){
+        return position;
     }
 
 }

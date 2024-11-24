@@ -48,15 +48,16 @@ There are several types of barriers, and all have different effects on the playe
 
 ## Design patterns and consequences:
 
-**Factory Pattern** -
+**MCV Pattern** Organizes the application into three distinct parts to improve separation of concerns and facilitate maintenance.
 
-**Observer Pattern** -
+**Factory Pattern** - Simplifies the creation of new objects (barriers, powerups) without needing to specify concrete classes.
 
-**State Pattern** -
+**Observer Pattern** - Automatically updates parts of the game (score, timer) when the state changes, avoiding repetitive logic.
 
-**Strategy Pattern** -
+**State Pattern** - Manages changes in game behavior based on the current state (menu, playing, game over).
 
-**Component Pattern** -
+**Component Pattern** - Allows for the creation of objects composed of modular and reusable components (movement, effects, etc.), enhancing flexibility and maintenance.
+                                                                                             
 
 ## Unit tests:
 1) **Player's movement:** checks if the player correctly moves left or right;
