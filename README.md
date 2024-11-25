@@ -102,17 +102,4 @@ up201907520 Sofia Miguel Coutinho
 4) **Timer:** checks if the time is decreasing correctly throughout the game.
 
 
-5) **Score:** checks if the score increases correctly if a player successfully avoids a barrier.
-
-## Planned unit tests:
-1. **Effects of powerups:** checks if the different types of powerups work correctly.
-
-
-2. **Barriers' effect on the player:** checks if the different types of barriers affect the player accordingly.
-
-
-3. **End of game:** checks if, when the timer reaches zero, the game ends successfully.
-
-
-### *Coverage Report*
-![img.png](img.png)
+5) **Score:** checks if the score increases correctly if a player successfull
