@@ -1,5 +1,6 @@
 package com.SofiaMiguel9.projeto;
 
+import com.SofiaMiguel9.projeto.controller.Score;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

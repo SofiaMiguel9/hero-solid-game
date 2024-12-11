@@ -1,4 +1,4 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.controller;
 
 public class Player {
     private Position position;

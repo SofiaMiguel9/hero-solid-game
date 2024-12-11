@@ -1,4 +1,4 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.controller;
 
 public class Timer {
     private int time;

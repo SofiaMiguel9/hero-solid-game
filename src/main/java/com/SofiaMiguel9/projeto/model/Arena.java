@@ -1,4 +1,4 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.model;
 
 public class Arena {
     private int width;
