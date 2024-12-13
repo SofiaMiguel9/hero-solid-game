@@ -1,7 +1,5 @@
 package com.SofiaMiguel9.projeto;
 
-import com.SofiaMiguel9.projeto.model.menu.Menu;
-
 public class MenuViewer extends Viewer<Menu> {
     public MenuViewer(Menu menu) {
         super(menu);
