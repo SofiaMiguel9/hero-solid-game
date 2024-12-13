@@ -1,7 +1,7 @@
 package com.SofiaMiguel9.projeto.factory.barriers;
 
 import com.SofiaMiguel9.projeto.controller.Player;
-import com.SofiaMiguel9.projeto.controller.Position;
+import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.factory.FallingElement;
 
 public class InvertBarrier implements FallingElement {
