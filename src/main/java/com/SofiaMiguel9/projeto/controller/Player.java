@@ -1,5 +1,7 @@
 package com.SofiaMiguel9.projeto.controller;
 
+import com.SofiaMiguel9.projeto.model.Position;
+
 public class Player {
     private Position position;
 
