@@ -1,4 +1,4 @@
-package com.SofiaMiguel9.projeto.factory;
+package com.SofiaMiguel9.projeto.model.game.elements.factory;
 
 public class FallingElementFactory {
     public FallingElement createFallingElement(String type, int x, int y, int speed) {

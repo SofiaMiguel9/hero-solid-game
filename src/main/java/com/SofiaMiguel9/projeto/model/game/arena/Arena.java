@@ -1,8 +1,10 @@
-package com.SofiaMiguel9.projeto.model;
+package com.SofiaMiguel9.projeto.model.game.arena;
 
 public class Arena {
     private int width;
     private int height;
+
+    private
 
     public Arena(int width, int height) {
         this.width = width;

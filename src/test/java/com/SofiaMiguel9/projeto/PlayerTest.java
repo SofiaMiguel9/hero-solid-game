@@ -1,6 +1,6 @@
 package com.SofiaMiguel9.projeto;
 
-import com.SofiaMiguel9.projeto.controller.Player;
+import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

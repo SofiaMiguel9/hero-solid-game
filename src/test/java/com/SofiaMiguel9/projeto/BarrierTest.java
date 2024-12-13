@@ -1,8 +1,8 @@
 package com.SofiaMiguel9.projeto;
 
-import com.SofiaMiguel9.projeto.controller.Player;
-import com.SofiaMiguel9.projeto.factory.Barrier;
-import com.SofiaMiguel9.projeto.factory.FallingElement;
+import com.SofiaMiguel9.projeto.model.game.elements.Player;
+import com.SofiaMiguel9.projeto.model.game.elements.factory.Barrier;
+import com.SofiaMiguel9.projeto.model.game.elements.factory.FallingElement;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

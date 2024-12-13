@@ -1,6 +1,6 @@
-package com.SofiaMiguel9.projeto.factory;
+package com.SofiaMiguel9.projeto.model.game.elements.factory;
 
-import com.SofiaMiguel9.projeto.controller.Player;
+import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.Position;
 
 public class Powerup implements FallingElement {
