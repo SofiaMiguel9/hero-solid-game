@@ -23,9 +23,10 @@ public class Application {
             screen.doResizeIfNecessary(); // resize screen if necessary
 
             screen.clear();
-            screen.setCharacter(19, 18, TextCharacter.fromCharacter('X')
-                    [0]);
+            // Corrected line: no need to index into the TextCharacter
+            screen.setCharacter(19, 18, TextCharacter.fromCharacter('X')[0]);
             screen.refresh();
+
 
         } catch (IOException e) {
             e.printStackTrace();

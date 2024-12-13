@@ -1,10 +1,13 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.factory;
 
-public class Barrier implements FallingElement {
+import com.SofiaMiguel9.projeto.controller.Player;
+import com.SofiaMiguel9.projeto.controller.Position;
+
+public class Powerup implements FallingElement {
     private Position position;
     private int speed;
 
-    public Barrier(int x, int y, int speed) {
+    public Powerup(int x, int y, int speed) {
         this.position = new Position(x, y);
         this.speed = speed;
     }

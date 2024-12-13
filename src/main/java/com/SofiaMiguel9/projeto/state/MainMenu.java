@@ -1,6 +1,4 @@
-package com.SofiaMiguel9.projeto;
-
-import java.util.Scanner;
+package com.SofiaMiguel9.projeto.state;
 
 public class MainMenu {
 
