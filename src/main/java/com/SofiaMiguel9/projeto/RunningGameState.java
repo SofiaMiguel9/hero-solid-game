@@ -1,4 +1,3 @@
 package com.SofiaMiguel9.projeto;
 
-public class RunningGameState {
-}
+public class RunningGameState exte

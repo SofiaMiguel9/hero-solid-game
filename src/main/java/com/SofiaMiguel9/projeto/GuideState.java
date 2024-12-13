@@ -1,6 +1,6 @@
 package com.SofiaMiguel9.projeto;
 
-import com.SofiaMiguel9.projeto.state.MainMenu;
+import com.SofiaMiguel9.projeto.State;
 
 public class GuideState extends State {
     @Override
