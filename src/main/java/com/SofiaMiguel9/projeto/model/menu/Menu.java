@@ -1,7 +1,7 @@
 package com.SofiaMiguel9.projeto.model.menu;
 
-import java.lang.reflect.Array;
 
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -9,7 +9,7 @@ public class Menu {
     private final List<String> entries;
     private int currentEntry = 0;
 
-    public Menu(){this.entries = Array.asList("Start", "Guide", "Exit");
+    public Menu(){this.entries = Arrays.asList("Start", "Guide", "Exit");
     }
 
     public void nextEntry(){

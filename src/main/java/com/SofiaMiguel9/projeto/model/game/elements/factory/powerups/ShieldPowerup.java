@@ -1,8 +1,8 @@
-package com.SofiaMiguel9.projeto.factory.powerups;
+package com.SofiaMiguel9.projeto.model.game.elements.factory.powerups;
 
-import com.SofiaMiguel9.projeto.controller.Player;
+import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.Position;
-import com.SofiaMiguel9.projeto.factory.FallingElement;
+import com.SofiaMiguel9.projeto.model.game.elements.factory.FallingElement;
 
 public class ShieldPowerup implements FallingElement {
     @Override

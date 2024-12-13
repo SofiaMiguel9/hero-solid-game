@@ -1,4 +1,4 @@
-package com.SofiaMiguel9.projeto.controller;
+package com.SofiaMiguel9.projeto.model.game.elements;
 
 import com.SofiaMiguel9.projeto.model.Position;
 
