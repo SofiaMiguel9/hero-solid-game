@@ -1,14 +1,10 @@
-package com.SofiaMiguel9.projeto.PowerUps;
+package com.SofiaMiguel9.projeto.Factory.Barriers;
 
+import com.SofiaMiguel9.projeto.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.Player;
 import com.SofiaMiguel9.projeto.Position;
-import com.SofiaMiguel9.projeto.Powerup;
 
-public class ShieldPowerup extends Powerup {
-    public ShieldPowerup(int x, int y, int speed) {
-        super(x, y, speed);
-    }
-
+public class SlowDownBarrier implements FallingElement {
     @Override
     public void update() {
 
@@ -28,6 +24,4 @@ public class ShieldPowerup extends Powerup {
     public boolean CollidesWith(Player player) {
         return false;
     }
-
-
 }

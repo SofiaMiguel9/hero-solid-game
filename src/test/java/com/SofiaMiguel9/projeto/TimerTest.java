@@ -1,6 +1,7 @@
 package com.SofiaMiguel9.projeto;
 
-import com.SofiaMiguel9.projeto.Barriers.Barrier;
+import com.SofiaMiguel9.projeto.Factory.Barrier;
+import com.SofiaMiguel9.projeto.Factory.FallingElement;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -4,9 +4,8 @@ public class Player {
     private Position position;
     private Timer time;
 
-    public Player(int x, int y, int time) {
+    public Player(int x, int y) {
         this.position = new Position(x, y);
-        this.time = new Timer(60);
     }
 
     public void moveLeft() {
@@ -29,7 +28,6 @@ public class Player {
         return position;
     }
 
-    public Timer getTime() {
-        return time;
-    }
+
+
 }

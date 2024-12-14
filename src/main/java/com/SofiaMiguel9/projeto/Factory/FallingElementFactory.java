@@ -1,6 +1,4 @@
-package com.SofiaMiguel9.projeto;
-
-import com.SofiaMiguel9.projeto.Barriers.Barrier;
+package com.SofiaMiguel9.projeto.Factory;
 
 public class FallingElementFactory {
 

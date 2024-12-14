@@ -1,10 +1,10 @@
-package com.SofiaMiguel9.projeto.Barriers;
+package com.SofiaMiguel9.projeto.Factory.Barriers;
 
-import com.SofiaMiguel9.projeto.FallingElement;
+import com.SofiaMiguel9.projeto.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.Player;
 import com.SofiaMiguel9.projeto.Position;
 
-public class SlowDownBarrier implements FallingElement {
+public class WallBarrier implements FallingElement {
     @Override
     public void update() {
 

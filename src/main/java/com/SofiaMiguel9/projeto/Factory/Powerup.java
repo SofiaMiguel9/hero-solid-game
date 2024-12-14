@@ -1,16 +1,20 @@
-package com.SofiaMiguel9.projeto.Barriers;
+package com.SofiaMiguel9.projeto.Factory;
 
-import com.SofiaMiguel9.projeto.FallingElement;
 import com.SofiaMiguel9.projeto.Player;
 import com.SofiaMiguel9.projeto.Position;
 
-public class Barrier implements FallingElement {
-    private Position position;
-    private int speed;
+public class Powerup implements FallingElement {
+    protected Position position;
+    protected int speed;
 
-    public Barrier(int x, int y, int speed) {
+    public Powerup(int x, int y, int speed) {
         this.position = new Position(x, y);
         this.speed = speed;
+    }
+
+    @Override
+    public int getSpeed(){
+        return speed;
     }
 
     @Override
@@ -33,4 +37,6 @@ public class Barrier implements FallingElement {
         return this.position.getX() == player.getPosition().getX()
                 && this.position.getY() == player.getPosition().getY();
     }
+
+
 }

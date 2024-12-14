@@ -1,9 +1,6 @@
-package com.SofiaMiguel9.projeto.PowerUps;
+package com.SofiaMiguel9.projeto.Factory.PowerUps;
 
-import com.SofiaMiguel9.projeto.FallingElement;
-import com.SofiaMiguel9.projeto.Player;
-import com.SofiaMiguel9.projeto.Powerup;
-import com.SofiaMiguel9.projeto.Timer;
+import com.SofiaMiguel9.projeto.Factory.Powerup;
 
 public class ClockPowerup extends Powerup {
 
@@ -25,7 +22,5 @@ public class ClockPowerup extends Powerup {
 
     }
 
-    public void activate(Player player){
-        player.getTime().increaseTime(10);
-    }
+
 }

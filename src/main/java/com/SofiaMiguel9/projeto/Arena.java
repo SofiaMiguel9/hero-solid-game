@@ -1,10 +1,9 @@
 package com.SofiaMiguel9.projeto;
 
 public class Arena {
-    private int width;
-    private int height;
+     int width;
+     int height;
 
-    private
 
     public Arena(int width, int height) {
         this.width = width;

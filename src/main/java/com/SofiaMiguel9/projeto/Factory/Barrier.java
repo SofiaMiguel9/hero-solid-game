@@ -1,22 +1,20 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.Factory;
 
-public class Powerup implements FallingElement {
-    protected Position position;
-    protected int speed;
-    protected String powerupType;
+import com.SofiaMiguel9.projeto.Player;
+import com.SofiaMiguel9.projeto.Position;
 
-    public Powerup(int x, int y, int speed, String powerupType) {
+public class Barrier implements FallingElement {
+    private Position position;
+    private int speed;
+
+    public Barrier(int x, int y, int speed) {
         this.position = new Position(x, y);
         this.speed = speed;
-        this.powerupType = powerupType;
     }
 
-    public int getSpeed(){
+    @Override
+    public int getSpeed() {
         return speed;
-    }
-
-    public String getPowerupType(){
-        return powerupType;
     }
 
     @Override
@@ -39,6 +37,4 @@ public class Powerup implements FallingElement {
         return this.position.getX() == player.getPosition().getX()
                 && this.position.getY() == player.getPosition().getY();
     }
-
-    public void activate(Player player);
 }

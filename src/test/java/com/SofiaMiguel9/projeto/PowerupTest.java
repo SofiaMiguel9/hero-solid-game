@@ -1,5 +1,7 @@
 package com.SofiaMiguel9.projeto;
 
+import com.SofiaMiguel9.projeto.Factory.FallingElement;
+import com.SofiaMiguel9.projeto.Factory.Powerup;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
