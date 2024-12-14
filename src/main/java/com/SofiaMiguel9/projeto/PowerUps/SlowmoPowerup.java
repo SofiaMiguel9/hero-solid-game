@@ -1,7 +1,11 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.PowerUps;
 
-public class MissilePowerup extends Powerup {
-    public MissilePowerup(int x, int y, int speed) {
+import com.SofiaMiguel9.projeto.Player;
+import com.SofiaMiguel9.projeto.Position;
+import com.SofiaMiguel9.projeto.Powerup;
+
+public class SlowmoPowerup extends Powerup {
+    public SlowmoPowerup(int x, int y, int speed) {
         super(x, y, speed);
     }
 
@@ -25,8 +29,6 @@ public class MissilePowerup extends Powerup {
         return false;
     }
 
-    @Override
-    public void activate(Player player) {
 
-    }
+
 }

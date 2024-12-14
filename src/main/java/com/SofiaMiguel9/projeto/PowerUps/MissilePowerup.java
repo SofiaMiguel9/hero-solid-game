@@ -1,8 +1,11 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.PowerUps;
 
-public class StarPowerup extends Powerup {
+import com.SofiaMiguel9.projeto.Player;
+import com.SofiaMiguel9.projeto.Position;
+import com.SofiaMiguel9.projeto.Powerup;
 
-    public StarPowerup(int x, int y, int speed) {
+public class MissilePowerup extends Powerup {
+    public MissilePowerup(int x, int y, int speed) {
         super(x, y, speed);
     }
 
@@ -21,14 +24,14 @@ public class StarPowerup extends Powerup {
         return null;
     }
 
-
     @Override
     public boolean CollidesWith(Player player) {
         return false;
     }
 
-    @Override
-    public void activate(Player player) {
+
+    public void activate() {
+
 
     }
 }

@@ -1,7 +1,12 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.PowerUps;
 
-public class SlowmoPowerup extends Powerup {
-    public SlowmoPowerup(int x, int y, int speed) {
+import com.SofiaMiguel9.projeto.Player;
+import com.SofiaMiguel9.projeto.Position;
+import com.SofiaMiguel9.projeto.Powerup;
+
+public class StarPowerup extends Powerup {
+
+    public StarPowerup(int x, int y, int speed) {
         super(x, y, speed);
     }
 
@@ -20,13 +25,11 @@ public class SlowmoPowerup extends Powerup {
         return null;
     }
 
+
     @Override
     public boolean CollidesWith(Player player) {
         return false;
     }
 
-    @Override
-    public void activate(Player player) {
 
-    }
 }

@@ -1,22 +1,7 @@
 package com.SofiaMiguel9.projeto;
 
-public abstract class   State<T> {
-    private final T model;
-    private final Controller<T> controller;
-    private final Viewer<T> viewer;
+import com.googlecode.lanterna.screen.Screen;
 
-    public State(T model) {
-        this.model = model;
-        this.viewer = getViewer();
-        this.controller = getController();
-    }
-
-    protected abstract Viewer<T> getViewer();
-
-    protected abstract Controller<T> getController();
-
-    public T getModel() {
-        return model;
-    }
+public abstract class State {
 
 }

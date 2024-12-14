@@ -1,4 +1,8 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.Barriers;
+
+import com.SofiaMiguel9.projeto.FallingElement;
+import com.SofiaMiguel9.projeto.Player;
+import com.SofiaMiguel9.projeto.Position;
 
 public class Barrier implements FallingElement {
     private Position position;

@@ -1,16 +1,22 @@
 package com.SofiaMiguel9.projeto;
 
-public abstract class Powerup implements FallingElement {
+public class Powerup implements FallingElement {
     protected Position position;
     protected int speed;
+    protected String powerupType;
 
-    public Powerup(int x, int y, int speed) {
+    public Powerup(int x, int y, int speed, String powerupType) {
         this.position = new Position(x, y);
         this.speed = speed;
+        this.powerupType = powerupType;
     }
 
     public int getSpeed(){
         return speed;
+    }
+
+    public String getPowerupType(){
+        return powerupType;
     }
 
     @Override
@@ -34,5 +40,5 @@ public abstract class Powerup implements FallingElement {
                 && this.position.getY() == player.getPosition().getY();
     }
 
-    public abstract void activate();
+    public void activate(Player player);
 }

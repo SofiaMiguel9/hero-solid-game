@@ -1,5 +1,6 @@
 package com.SofiaMiguel9.projeto;
 
+import com.SofiaMiguel9.projeto.Barriers.Barrier;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

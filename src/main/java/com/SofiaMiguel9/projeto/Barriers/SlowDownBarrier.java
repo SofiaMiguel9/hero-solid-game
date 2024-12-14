@@ -1,6 +1,10 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.Barriers;
 
-public class RandomBarrier implements FallingElement {
+import com.SofiaMiguel9.projeto.FallingElement;
+import com.SofiaMiguel9.projeto.Player;
+import com.SofiaMiguel9.projeto.Position;
+
+public class SlowDownBarrier implements FallingElement {
     @Override
     public void update() {
 

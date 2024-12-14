@@ -2,9 +2,11 @@ package com.SofiaMiguel9.projeto;
 
 public class Player {
     private Position position;
+    private Timer time;
 
-    public Player(int x, int y) {
+    public Player(int x, int y, int time) {
         this.position = new Position(x, y);
+        this.time = new Timer(60);
     }
 
     public void moveLeft() {
@@ -27,4 +29,7 @@ public class Player {
         return position;
     }
 
+    public Timer getTime() {
+        return time;
+    }
 }

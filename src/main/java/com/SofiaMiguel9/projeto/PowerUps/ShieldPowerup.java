@@ -1,4 +1,8 @@
-package com.SofiaMiguel9.projeto;
+package com.SofiaMiguel9.projeto.PowerUps;
+
+import com.SofiaMiguel9.projeto.Player;
+import com.SofiaMiguel9.projeto.Position;
+import com.SofiaMiguel9.projeto.Powerup;
 
 public class ShieldPowerup extends Powerup {
     public ShieldPowerup(int x, int y, int speed) {
@@ -25,8 +29,5 @@ public class ShieldPowerup extends Powerup {
         return false;
     }
 
-    @Override
-    public void activate(Player player) {
 
-    }
 }

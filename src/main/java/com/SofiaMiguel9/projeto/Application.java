@@ -1,35 +1,51 @@
-package com.SofiaMiguel9.projeto;
-
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextCharacter;
-import com.googlecode.lanterna.screen.Screen;
+import com.SofiaMiguel9.projeto.MenuState;
+import com.SofiaMiguel9.projeto.State;
 import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.screen.Screen;
 
 import java.io.IOException;
 
 public class Application {
+    private Screen screen;
+    private State currentState;
+
     public static void main(String[] args) {
+        Application app = new Application();
+        app.start();
+    }
+
+    public Application() {
         try {
-            TerminalSize terminalSize = new TerminalSize(40, 20);
-            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
-                    .setInitialTerminalSize(terminalSize);
-            Terminal terminal = terminalFactory.createTerminal();
-
-            Screen screen = new TerminalScreen(terminal);
-            screen.setCursorPosition(null); // we don't need a cursor
-            screen.startScreen(); // screens must be started
-            screen.doResizeIfNecessary(); // resize screen if necessary
-
-            screen.clear();
-            // Corrected line: no need to index into the TextCharacter
-            screen.setCharacter(19, 18, TextCharacter.fromCharacter('X')[0]);
-            screen.refresh();
-
-
+            Terminal terminal = new DefaultTerminalFactory().createTerminal();
+            screen = new TerminalScreen(terminal);
+            screen.startScreen();
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void start() {
+        currentState = new MenuState(screen); // Start with the main menu
+        gameLoop();
+    }
+
+    public void gameLoop() {
+        while (true) {
+            currentState.handleInput();
+            currentState.update();
+            currentState.render();
+
+            try {
+                Thread.sleep(100); // Sleep for a bit to simulate game loop timing
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public void changeState(State newState) {
+        currentState = newState;
     }
 }
