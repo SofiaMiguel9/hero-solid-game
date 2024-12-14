@@ -1,7 +1,8 @@
 package com.SofiaMiguel9.projeto;
 
-import com.SofiaMiguel9.projeto.Factory.FallingElement;
-import com.SofiaMiguel9.projeto.Factory.Powerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.Powerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
