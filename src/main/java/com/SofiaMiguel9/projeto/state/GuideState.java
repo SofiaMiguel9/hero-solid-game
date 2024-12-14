@@ -1,4 +1,4 @@
-package com.SofiaMiguel9.projeto.State;
+package com.SofiaMiguel9.projeto.state;
 
 import com.SofiaMiguel9.projeto.Application;
 import com.SofiaMiguel9.projeto.gui.GUI;
