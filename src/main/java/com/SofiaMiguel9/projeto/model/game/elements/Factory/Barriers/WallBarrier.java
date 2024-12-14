@@ -20,6 +20,5 @@ public class WallBarrier extends Barrier {
     @Override
     public void applyEffects(Arena arena){
         arena.getTimer().decreaseTime(5);
-
     }
 }

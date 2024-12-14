@@ -7,9 +7,11 @@ public class Timer {
         this.time = InitialTime;
     }
 
-    public int getRemainingTime() {
+    public int getTime() {
         return time;
     }
+
+    public void setTime(int time){this.time = time;}
 
     public void decreaseTime(int amount){
         if (time > 0){
