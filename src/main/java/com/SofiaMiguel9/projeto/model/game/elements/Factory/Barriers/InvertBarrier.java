@@ -10,6 +10,7 @@ public class InvertBarrier extends Barrier {
 
     public InvertBarrier(int x, int y, int speed){
         super(x,y,speed);
+
     }
 
     @Override
@@ -20,6 +21,7 @@ public class InvertBarrier extends Barrier {
     @Override
     public void applyEffects(Arena arena) {
         arena.getTimer().decreaseTime(5);
+
 
     }
 
