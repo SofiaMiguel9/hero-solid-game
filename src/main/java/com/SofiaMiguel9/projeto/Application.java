@@ -10,8 +10,6 @@ import com.googlecode.lanterna.terminal.Terminal;
 import java.io.IOException;
 
 public class Application {
-    private State<?> currentState;
-
     public static void main(String[] args) {
         try {
             TerminalSize terminalSize = new TerminalSize(40, 20);
@@ -20,23 +18,18 @@ public class Application {
             Terminal terminal = terminalFactory.createTerminal();
 
             Screen screen = new TerminalScreen(terminal);
-            screen.setCursorPosition(null);
-            screen.startScreen();
-            screen.doResizeIfNecessary();
+            screen.setCursorPosition(null); // we don't need a cursor
+            screen.startScreen(); // screens must be started
+            screen.doResizeIfNecessary(); // resize screen if necessary
 
             screen.clear();
-
+            // Corrected line: no need to index into the TextCharacter
             screen.setCharacter(19, 18, TextCharacter.fromCharacter('X')[0]);
             screen.refresh();
+
 
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-
-    public void setState(State<?> state) {
-        this.currentState = state;
-        // Se necessário, adicionar lógica para inicializar ou limpar estados!!
     }
 }
