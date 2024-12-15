@@ -4,6 +4,7 @@ import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.game.elements.Score;
 import com.SofiaMiguel9.projeto.model.game.elements.Timer;
+import com.SofiaMiguel9.projeto.model.game.elements.Wall;
 
 import java.util.List;
 
@@ -18,6 +19,8 @@ public class Arena {
      private Score score;
 
      private List<FallingElement> fallingElementList;
+
+     private List<Wall> walls;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -49,5 +52,16 @@ public class Arena {
         return fallingElementList;
     }
 
+    public void setFallingElementList(List<FallingElement> fallingElementList) {
+        this.fallingElementList = fallingElementList;
+    }
+
+    public List<Wall> getWalls() {
+        return walls;
+    }
+
+    public void setWalls(List<Wall> walls) {
+        this.walls = walls;
+    }
 
 }

@@ -15,11 +15,10 @@ public class Player {
     }
 
     public void move(int dx) {
-        position.move(dx, 0); // Move horizontally
+        position.move(dx, 0);
     }
 
-
     public boolean collidesWith(FallingElement element) {
-        return element.collidesWith(this); // Check for collision with a falling element
+        return element.collidesWith(this);
     }
 }

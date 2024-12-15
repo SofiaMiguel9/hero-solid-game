@@ -1,6 +1,6 @@
+
 package com.SofiaMiguel9.projeto;
 
-import com.SofiaMiguel9.projeto.Factory.Barriers.Barrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.game.elements.Timer;

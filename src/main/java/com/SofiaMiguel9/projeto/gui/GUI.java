@@ -7,6 +7,8 @@ import java.io.IOException;
 
 public interface GUI {
 
+    ACTION getNextAction() throws IOException;
+
     void refresh() throws IOException;
 
     void close() throws IOException;
@@ -20,6 +22,9 @@ public interface GUI {
     void drawScore();
 
     void drawTimer();
+
+
+    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT};
 
 
 
