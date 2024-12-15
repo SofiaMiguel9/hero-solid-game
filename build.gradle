@@ -22,5 +22,5 @@ test {
 }
 
 application {
-    mainClass.set('com.SofiaMiguel9.projeto.Main')
+    mainClass.set('com.SofiaMiguel9.projeto.Game')
 }

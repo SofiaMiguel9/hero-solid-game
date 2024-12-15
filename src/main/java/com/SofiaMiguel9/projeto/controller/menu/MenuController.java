@@ -3,6 +3,7 @@ package com.SofiaMiguel9.projeto.controller.menu;
 import com.SofiaMiguel9.projeto.Game;
 import com.SofiaMiguel9.projeto.controller.Controller;
 import com.SofiaMiguel9.projeto.gui.GUI;
+import com.SofiaMiguel9.projeto.model.guide.Guide;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
 import com.SofiaMiguel9.projeto.state.GameState;
 import com.SofiaMiguel9.projeto.state.GuideState;
@@ -28,11 +29,11 @@ public class MenuController extends Controller<Menu> {
                     game.setState(null);
                 }
                 if (getModel().isSelectedGuide()) {
-                    game.setState(new GuideState());
+                    game.setState(new GuideState(new Guide()));
                 }
-                if (getModel().isSelectedStart()){
+                /*if (getModel().isSelectedStart()){
                     game.setState(new GameState());
-                }
+                }*/
         }
 
     }

@@ -11,7 +11,7 @@ public class Menu {
 
     public void nextEntry(){
         currentEntry++;
-        if (currentEntry > this.entries.size()){
+        if (currentEntry > this.entries.size()-1){
             currentEntry = 0;
 
         }

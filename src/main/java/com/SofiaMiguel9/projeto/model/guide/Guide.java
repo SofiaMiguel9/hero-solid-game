@@ -11,5 +11,13 @@ public class Guide {
             "2- IF THE TIMER REACHES ZERO YOU LOSE",
             "3- PICK UP POWERUPS TO GAIN ADVANTAGES",
             "4- SUCCESSFULLY AVOIDING BARRIERS INCREASES YOUR TIMER AND SCORE",
-            "5- GOOD LUCK!"); }
+            "5- GOOD LUCK! :)"); }
+
+    public String getEntry(int i){
+        return entries.get(i);
+    }
+
+    public int getNumberEntries(){
+        return this.entries.size();
+    }
 }
