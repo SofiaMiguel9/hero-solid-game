@@ -116,6 +116,8 @@ public class LanternaGUI implements GUI {
         tg.putString(position.getX(), position.getY(), text);
     }
 
+
+
     @Override
     public void drawHero() {
         // Implement hero drawing logic here

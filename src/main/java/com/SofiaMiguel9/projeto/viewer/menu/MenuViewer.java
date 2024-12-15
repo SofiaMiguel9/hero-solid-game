@@ -11,8 +11,8 @@ public class MenuViewer extends Viewer<Menu> {
 
     @Override
     protected void drawElements(GUI gui) {
-        gui.drawText(new Position(2,2), "Soltem a Parede!", "#FF0000");
-        gui.drawText(new Position(5, 5), "Menu", "#FF0000");
+        gui.drawText(new Position(18,2), "SOLTEM A PAREDE!", "#FF0000");
+        gui.drawText(new Position(5, 5), "MENU", "#FF0000");
 
         for (int i = 0; i < getModel().getNumberEntries(); i++){
             gui.drawText(new Position(5, 8+i),

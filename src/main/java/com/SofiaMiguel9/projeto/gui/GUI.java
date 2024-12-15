@@ -17,6 +17,7 @@ public interface GUI {
 
     void drawText(Position position, String text, String color);
 
+
     void drawHero();
 
     void drawScore();

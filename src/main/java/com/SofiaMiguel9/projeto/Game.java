@@ -14,7 +14,7 @@ public class Game {
     private State<?> state; // Current state of the game
 
     public Game() throws FontFormatException, IOException, URISyntaxException {
-        this.gui = new LanternaGUI(20, 15); // Initialize the GUI
+        this.gui = new LanternaGUI(55, 15); // Initialize the GUI
         this.state = new MenuState(new Menu()); // Set the initial state to MenuState
     }
 
