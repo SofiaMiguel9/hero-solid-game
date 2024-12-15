@@ -64,4 +64,15 @@ public class Arena {
         this.walls = walls;
     }
 
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public void setTimer(Timer timer) {
+        this.timer = timer;
+    }
+
+    public void setScore(Score score) {
+        this.score = score;
+    }
 }
