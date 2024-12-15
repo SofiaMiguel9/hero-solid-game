@@ -4,52 +4,51 @@ import com.SofiaMiguel9.projeto.gui.LanternaGUI;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
 import com.SofiaMiguel9.projeto.state.MenuState;
 import com.SofiaMiguel9.projeto.state.State;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextCharacter;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
 
 import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
 public class Game {
-    private final LanternaGUI gui;
-    private State state;
+    private final LanternaGUI gui; // GUI for rendering
+    private State<?> state; // Current state of the game
 
-    public Game() throws FontFormatException, IOException, URISyntaxException{
-        this.gui = new LanternaGUI(20,20);
-        this.state = new MenuState(new Menu());
+    public Game() throws FontFormatException, IOException, URISyntaxException {
+        this.gui = new LanternaGUI(20, 15); // Initialize the GUI
+        this.state = new MenuState(new Menu()); // Set the initial state to MenuState
     }
 
-    public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
-        new Game().start();
+    public static void main(String[] args) throws FontFormatException, IOException, URISyntaxException{
+        new Game().start(); // Start the game
+
     }
 
-    public void setState(State state) {
-        this.state = state;
+    public void setState(State<?> state) {
+        this.state = state; // Change the current state
     }
 
-    private void start() throws IOException{
-        int FPS = 30;
-        int frameTime = 1000 / FPS;
-        while (this.state != null){
-            long startTime = System.currentTimeMillis();
+    private void start() throws IOException {
 
-            state.step(this, gui, startTime);
+        // Main game loop
+        while (this.state != null) {
+            long lastTime = System.currentTimeMillis();
+            long currentTime = System.currentTimeMillis();
+            long deltaTime = currentTime - lastTime; // Calculate time since last frame
+            lastTime = currentTime;
 
-            long elapsedTime = System.currentTimeMillis() - startTime;
-            long sleepTime = frameTime - elapsedTime;
+            // Call the step method of the current state
+            state.step(this, gui, deltaTime);
 
+            // Refresh the GUI to show the latest changes
+            gui.refresh();
+
+            // Sleep for a short duration to control the frame rate
             try {
-                if (sleepTime > 0) Thread.sleep(sleepTime);
-            } catch (InterruptedException e){
+                Thread.sleep(100); // Sleep for 100 milliseconds (10 FPS)
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt(); // Restore interrupted status
             }
-
         }
-        gui.close();
+        gui.close(); // Close the GUI when the game ends
     }
-
 }
