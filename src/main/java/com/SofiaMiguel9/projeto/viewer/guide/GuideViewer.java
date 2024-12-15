@@ -13,11 +13,11 @@ public class GuideViewer extends Viewer<Guide> {
     protected void drawElements(GUI gui) {
 
 
-        gui.drawText(new Position(3, 1), "Guide", "#FFFF00");
+        gui.drawText(new Position(1, 3), "GUIDE", "#FFFF00");
 
         for (int i = 0; i < getModel().getNumberEntries(); i++) {
 
-            gui.drawText(new Position(6, 2 + i),
+            gui.drawText(new Position(1, 5 + i),
 
                     getModel().getEntry(i),
 
@@ -26,7 +26,7 @@ public class GuideViewer extends Viewer<Guide> {
         }
 
 
-        gui.drawText(new Position(6, 8), "PRESS ENTER TO EXIT", "#FFFFFF");
+        gui.drawText(new Position(10, 12), "PRESS ENTER TO RETURN", "#FFFFFF");
 
     }
 }
