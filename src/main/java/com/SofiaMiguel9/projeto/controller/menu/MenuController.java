@@ -4,6 +4,8 @@ import com.SofiaMiguel9.projeto.Game;
 import com.SofiaMiguel9.projeto.controller.Controller;
 import com.SofiaMiguel9.projeto.gui.GUI;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
+import com.SofiaMiguel9.projeto.state.GameState;
+import com.SofiaMiguel9.projeto.state.GuideState;
 
 import java.io.IOException;
 
@@ -22,10 +24,15 @@ public class MenuController extends Controller<Menu> {
                 getModel().nextEntry();
                 break;
             case SELECT:
-                if (getModel().isSelectedExit()) /*não comeca nada*/ ;
-                if (getModel().isSelectedGuide()) /*o jogador é redirecionado para o guide*/ ;
-                if (getModel().isSelectedStart()) /*o jogo começa*/ ;
-
+                if (getModel().isSelectedExit()) {
+                    game.setState(null);
+                }
+                if (getModel().isSelectedGuide()) {
+                    game.setState(new GuideState());
+                }
+                if (getModel().isSelectedStart()){
+                    game.setState(new GameState());
+                }
         }
 
     }
