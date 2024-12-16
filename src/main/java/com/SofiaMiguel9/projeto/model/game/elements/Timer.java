@@ -3,8 +3,8 @@ package com.SofiaMiguel9.projeto.model.game.elements;
 public class Timer {
     private int time;
 
-    public Timer(int InitialTime) {
-        this.time = InitialTime;
+    public Timer(int time){
+        this.time = time;
     }
 
     public int getTime() {

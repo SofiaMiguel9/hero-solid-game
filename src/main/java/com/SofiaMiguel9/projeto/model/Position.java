@@ -1,18 +1,15 @@
 package com.SofiaMiguel9.projeto.model;
 
 public class Position {
-    private int x;
-    private int y;
+    private final int x;
+    private final int y;
 
     public Position(int x, int y) {
         this.x = x;
         this.y = y;
     }
 
-    public void move(int dx, int dy){
-        this.x += dx;
-        this.y += dy;
-    }
+
     public int getX() {
         return x;
     }
@@ -22,5 +19,16 @@ public class Position {
     }
 
 
+    public Position getLeft() {
+        return new Position(x-1,y);
+    }
+
+    public Position getRight(){
+        return new Position(x+1,y);
+    }
+
+    public Position getDown() {
+        return new Position(x, y + 1);
+    }
 
 }
