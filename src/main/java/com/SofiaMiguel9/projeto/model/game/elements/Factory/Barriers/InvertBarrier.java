@@ -25,7 +25,6 @@ public class InvertBarrier extends Barrier {
 
     @Override
     public void applyEffects(Arena arena) {
-        arena.getTimer().decreaseTime(5);
 
 
     }

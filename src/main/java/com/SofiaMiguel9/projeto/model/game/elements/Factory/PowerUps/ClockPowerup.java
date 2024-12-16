@@ -19,7 +19,6 @@ public class ClockPowerup extends Powerup {
 
     @Override
     public void applyEffects(Arena arena) {
-        arena.getTimer().increaseTime(10);
 
     }
 

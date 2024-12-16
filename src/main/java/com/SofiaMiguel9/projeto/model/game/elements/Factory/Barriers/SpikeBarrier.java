@@ -24,7 +24,5 @@ public class SpikeBarrier extends Barrier {
 
     @Override
     public void applyEffects(Arena arena){
-        arena.getTimer().decreaseTime(10);
-
     }
 }
