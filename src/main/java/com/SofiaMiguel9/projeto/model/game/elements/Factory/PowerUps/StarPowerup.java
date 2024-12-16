@@ -20,7 +20,7 @@ public class StarPowerup extends Powerup {
 
     @Override
     public void applyEffects(Arena arena) {
-        arena.getTimer().increaseTime(10);
+
 
     }
 

@@ -7,7 +7,9 @@ import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 
 import java.io.IOException;
 
-public class PlayerController extends GameController{
+public class PlayerController extends GameController {
+
+
     public PlayerController(Arena arena) {
         super(arena);
     }
@@ -23,15 +25,22 @@ public class PlayerController extends GameController{
     public void movePlayer(Position position) {
         int width = getModel().getWidth();
 
-
         if (position.getX() > 0 && position.getX() < width - 1 && getModel().isEmpty(position)) {
             getModel().getPlayer().setPosition(position);
+            getModel().decreaseTimer(1);
         }
     }
 
+
+
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        if (action == GUI.ACTION.LEFT) movePlayerLeft();
-        if (action == GUI.ACTION.RIGHT) movePlayerRight();
+        if (action == GUI.ACTION.LEFT) {
+            movePlayerLeft();
+
+        }
+        if (action == GUI.ACTION.RIGHT) {
+            movePlayerRight();
+        }
     }
 }

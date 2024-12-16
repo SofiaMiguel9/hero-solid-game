@@ -1,16 +1,13 @@
 package com.SofiaMiguel9.projeto.model.game.arena;
 
-
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
-import com.SofiaMiguel9.projeto.model.game.elements.Score;
-import com.SofiaMiguel9.projeto.model.game.elements.Timer;
 import com.SofiaMiguel9.projeto.model.game.elements.Wall;
 
 import java.util.List;
 
 public abstract class ArenaBuilder {
-    public Arena createArena(){
-        Arena arena = new Arena(getWidth(), getHeight());
+    public Arena createArena() {
+        Arena arena = new Arena(getWidth(), getHeight(), getInitialTimer(), getInitialScore());
 
         arena.setPlayer(createPlayer());
         arena.setWalls(createWalls());
@@ -18,13 +15,15 @@ public abstract class ArenaBuilder {
         return arena;
     }
 
-
     protected abstract int getWidth();
 
     protected abstract int getHeight();
 
     protected abstract Player createPlayer();
 
-
     protected abstract List<Wall> createWalls();
+
+    protected abstract int getInitialScore();
+
+    protected abstract int getInitialTimer();
 }

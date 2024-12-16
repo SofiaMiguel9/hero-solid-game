@@ -1,12 +1,10 @@
 package com.SofiaMiguel9.projeto.model.game.elements;
 
-public class Timer extends Element {
+public class Timer {
     private int time;
-    private int x;
-    private int y;
 
-    public Timer(int x, int y) {
-        super (x, y);
+    public Timer(int time){
+        this.time = time;
     }
 
     public int getTime() {

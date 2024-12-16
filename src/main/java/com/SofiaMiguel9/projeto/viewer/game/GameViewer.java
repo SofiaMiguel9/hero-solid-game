@@ -18,12 +18,10 @@ public class GameViewer extends  Viewer<Arena>{
     protected void drawElements(GUI gui) {
         drawElements(gui, getModel().getWalls(), new WallViewer());
         drawElement(gui, getModel().getPlayer(), new PlayerViewer());
-        drawElement(gui, getModel().getPlayer(), new TimerViewer());
-        drawElement(gui, getModel().getPlayer(), new ScoreViewer());
 
-        gui.drawText(new Position(22 ,7), "TIMER:" + getModel().getPlayer().getTimer(), "#0000FF");
+        gui.drawText(new Position(22 ,7), "TIMER:" + getModel().getTimer(), "#0000FF");
 
-        gui.drawText(new Position(22 ,2), "SCORE:" + getModel().getPlayer().getScore(), "#0000FF");
+        gui.drawText(new Position(22 ,2), "SCORE:" + getModel().getScore(), "#0000FF");
 
     }
 
@@ -35,4 +33,5 @@ public class GameViewer extends  Viewer<Arena>{
     private <T extends Element> void drawElement(GUI gui, T element, ElementViewer<T> viewer) {
         viewer.draw(element, gui);
     }
+
 }
