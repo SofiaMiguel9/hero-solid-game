@@ -14,6 +14,11 @@ public class InvertBarrier extends Barrier {
     }
 
     @Override
+    public void update() {
+
+    }
+
+    @Override
     public void draw(TextGraphics graphics){
 
     }
