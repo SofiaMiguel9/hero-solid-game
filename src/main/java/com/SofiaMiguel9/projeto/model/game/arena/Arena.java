@@ -1,11 +1,15 @@
 package com.SofiaMiguel9.projeto.model.game.arena;
 
 import com.SofiaMiguel9.projeto.model.Position;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.game.elements.Wall;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Arena {
     private final int width;
@@ -15,7 +19,7 @@ public class Arena {
     private int timer;
     private int score;
 
-    private List<FallingElement> fallingElementList;
+    private List<FallingElement> fallingElementList = new ArrayList<>();
     private List<Wall> walls;
 
     public Arena(int width, int height, int timer, int score) {
@@ -66,6 +70,54 @@ public class Arena {
                 return false;
         }
         return true;
+    }
+
+
+    public void spawnWallBarrier() {
+        Random rand = new Random();
+
+        // Ensure the barrier fits within the arena horizontally
+        int bwidth = rand.nextInt(14) + 1;
+        int x = rand.nextInt(width - bwidth);
+        if (x + bwidth > width) {
+            x = width - bwidth;
+        }
+        int speed = 1;
+
+        WallBarrier wallBarrier = new WallBarrier(new Position(x, 0), speed, bwidth);
+        fallingElementList.add(wallBarrier);
+    }
+
+    public void spawnSpikeBarrier() {
+        Random rand = new Random();
+        int bwidth = rand.nextInt(14) + 1;
+        int x = rand.nextInt(width - bwidth);
+        if (x + bwidth > width) {
+            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
+        }
+        SpikeBarrier spikeBarrier = new SpikeBarrier(new Position(x, 0), 1, bwidth);
+        fallingElementList.add(spikeBarrier);
+
+    }
+
+
+
+    public void updateFallingElements() {
+        for (FallingElement fallingElement : fallingElementList) {
+            fallingElement.update(); // Update each falling element's position
+        }
+        removeOffscreenElements();
+    }
+
+
+    public void removeOffscreenElements() {
+        List<FallingElement> toRemove = new ArrayList<>();
+        for (FallingElement element : fallingElementList) {
+            if (element.getPosition().getY() > height-2) {
+                toRemove.add(element); // Mark for removal
+            }
+        }
+        fallingElementList.removeAll(toRemove); // Remove the offscreen elements
     }
 
 }

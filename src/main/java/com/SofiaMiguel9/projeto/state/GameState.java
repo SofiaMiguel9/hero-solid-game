@@ -2,7 +2,6 @@ package com.SofiaMiguel9.projeto.state;
 
 import com.SofiaMiguel9.projeto.controller.Controller;
 import com.SofiaMiguel9.projeto.controller.game.ArenaController;
-import com.SofiaMiguel9.projeto.controller.game.GameController;
 import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 import com.SofiaMiguel9.projeto.viewer.Viewer;
 import com.SofiaMiguel9.projeto.viewer.game.GameViewer;
