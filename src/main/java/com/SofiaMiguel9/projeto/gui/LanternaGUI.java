@@ -28,7 +28,8 @@ public class LanternaGUI implements GUI {
     }
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
-        AWTTerminalFontConfiguration fontConfig = loadFiraMonoFont();
+        // Carregar a nova fonte genérica
+        AWTTerminalFontConfiguration fontConfig = loadFont("fonts/NotoSansMono.ttf", 25);
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
     }
@@ -53,27 +54,18 @@ public class LanternaGUI implements GUI {
         return terminal;
     }
 
-    private AWTTerminalFontConfiguration loadFiraMonoFont() throws FontFormatException, IOException {
-        // Load the font from the classpath
-        URL resource = getClass().getClassLoader().getResource("fonts/FiraMono-Regular.ttf");
-
-        // Check if the resource was found
+    private AWTTerminalFontConfiguration loadFont(String fontPath, float size) throws FontFormatException, IOException {
+        // Carregar a fonte do diretório resources
+        URL resource = getClass().getClassLoader().getResource(fontPath);
         if (resource == null) {
-            throw new IOException("Font file not found in classpath: fonts/FiraMono-Regular.ttf");
+            throw new IOException("Font file not found in classpath: " + fontPath);
         }
 
-        // Create the font from the InputStream
         try (InputStream fontStream = resource.openStream()) {
-            Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream);
-
-            // Register the font with the graphics environment
+            Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream).deriveFont(Font.PLAIN, size);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(font);
-
-            // Derive the font with the desired style and size
-            Font loadedFont = font.deriveFont(Font.PLAIN, 25);
-            AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
-            return fontConfig;
+            return AWTTerminalFontConfiguration.newInstance(font);
         }
     }
 
@@ -116,9 +108,6 @@ public class LanternaGUI implements GUI {
         tg.setForegroundColor(TextColor.Factory.fromString(color));
         tg.putString(position.getX(), position.getY(), text);
     }
-
-
-
 
 
     @Override
@@ -172,3 +161,4 @@ public class LanternaGUI implements GUI {
 
 
 }
+
