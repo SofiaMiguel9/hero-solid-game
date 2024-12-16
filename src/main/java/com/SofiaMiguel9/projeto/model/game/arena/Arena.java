@@ -1,6 +1,7 @@
 package com.SofiaMiguel9.projeto.model.game.arena;
 
 import com.SofiaMiguel9.projeto.model.Position;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertControllerBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
@@ -75,16 +76,12 @@ public class Arena {
 
     public void spawnWallBarrier() {
         Random rand = new Random();
-
-        // Ensure the barrier fits within the arena horizontally
         int bwidth = rand.nextInt(14) + 1;
         int x = rand.nextInt(width - bwidth);
         if (x + bwidth > width) {
-            x = width - bwidth;
+            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
         }
-        int speed = 1;
-
-        WallBarrier wallBarrier = new WallBarrier(new Position(x, 0), speed, bwidth);
+        WallBarrier wallBarrier = new WallBarrier(new Position(x,0),1,bwidth);
         fallingElementList.add(wallBarrier);
     }
 
@@ -97,6 +94,18 @@ public class Arena {
         }
         SpikeBarrier spikeBarrier = new SpikeBarrier(new Position(x, 0), 1, bwidth);
         fallingElementList.add(spikeBarrier);
+
+    }
+
+    public void spawnInvertControllerBarrier(){
+        Random rand = new Random();
+        int bwidth = rand.nextInt(14) + 1;
+        int x = rand.nextInt(width - bwidth);
+        if (x + bwidth > width) {
+            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
+        }
+        InvertControllerBarrier invertControllerBarrier = new InvertControllerBarrier(new Position(x, 0), 1, bwidth);
+        fallingElementList.add(invertControllerBarrier);
 
     }
 

@@ -4,6 +4,7 @@ import com.SofiaMiguel9.projeto.gui.GUI;
 import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 import com.SofiaMiguel9.projeto.model.game.elements.Element;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertControllerBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
@@ -11,6 +12,7 @@ import com.SofiaMiguel9.projeto.viewer.Viewer;
 import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.ElementViewer;
 import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.PlayerViewer;
 import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.WallViewer;
+import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.InvertControllerBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.SpikeBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.WallBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.FallingElementViewer;
@@ -37,6 +39,10 @@ public class GameViewer extends  Viewer<Arena> {
             } else if (fallingElement instanceof SpikeBarrier) {
                 // Use SpikeBarrierViewer for SpikeBarrier
                 drawSpikeBarrier(gui, (SpikeBarrier) fallingElement);
+
+            } else if (fallingElement instanceof InvertControllerBarrier) {
+                drawInvertControllerBarrier(gui, (InvertControllerBarrier) fallingElement);
+
             }
             // Add more cases for other FallingElement types if necessary
         }
@@ -53,6 +59,10 @@ public class GameViewer extends  Viewer<Arena> {
 
     private void drawSpikeBarrier(GUI gui, SpikeBarrier spikeBarrier) {
         new SpikeBarrierViewer().draw(spikeBarrier, gui);
+    }
+
+    private void drawInvertControllerBarrier(GUI gui, InvertControllerBarrier invertControllerBarrier){
+        new InvertControllerBarrierViewer().draw(invertControllerBarrier, gui);
     }
 
     // General method for drawing elements (for other types)

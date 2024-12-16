@@ -58,10 +58,15 @@ public class ArenaController extends GameController {
     private void spawnRandomBarrier() {
         Arena arena = getModel();
 
-        if (Math.random() < 0.5) { // 50% chance for WallBarrier
+        double randomValue = Math.random();
+
+        if (Math.random() < 0.33) {
             arena.spawnWallBarrier();
-        } else { // 50% chance for SpikeBarrier
+        } else if (randomValue >0.33 && randomValue <0.66){
             arena.spawnSpikeBarrier();
+        }
+        else {
+            arena.spawnInvertControllerBarrier();
         }
 
 

@@ -1,6 +1,7 @@
 package com.SofiaMiguel9.projeto.gui;
 
 import com.SofiaMiguel9.projeto.model.Position;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertControllerBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.googlecode.lanterna.TerminalSize;
@@ -167,6 +168,15 @@ public class LanternaGUI implements GUI {
         // Draw the barrier horizontally, covering the specified width
         for (int i = 0; i < width; i++) {
             drawCharacter(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY(), '*', "#898989");
+        }
+    }
+
+    @Override
+    public void drawInvertControllerBarrier(InvertControllerBarrier invertControllerBarrier){
+        int width = invertControllerBarrier.getWidth();
+
+        for (int i = 0; i < width; i++){
+            drawCharacter(invertControllerBarrier.getPosition().getX() + i, invertControllerBarrier.getPosition().getY(), 'x', "#CC8899");
         }
     }
 
