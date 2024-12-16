@@ -13,7 +13,6 @@ import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
 import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
@@ -118,10 +117,7 @@ public class LanternaGUI implements GUI {
 
 
 
-    @Override
-    public void drawHero() {
-        // Implement hero drawing logic here
-    }
+
 
     @Override
     public void drawScore() {
@@ -132,6 +128,24 @@ public class LanternaGUI implements GUI {
     public void drawTimer() {
         // Implement timer drawing logic here
     }
+
+
+    public void drawCharacter(int x, int y, char c, String color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.putString(x,y,""+ c);
+    }
+
+    @Override
+    public void drawPlayer(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'H', "#FFFF00");
+    }
+
+    @Override
+    public void drawWall(Position position) {
+        drawCharacter(position.getX(), position.getY(), '#', "#FFFFFF");
+    }
+
 
 
 

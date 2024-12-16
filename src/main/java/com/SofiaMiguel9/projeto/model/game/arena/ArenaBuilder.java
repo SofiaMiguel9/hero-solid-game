@@ -13,8 +13,6 @@ public abstract class ArenaBuilder {
         Arena arena = new Arena(getWidth(), getHeight());
 
         arena.setPlayer(createPlayer());
-        arena.setTimer(createTimer());
-        arena.setScore(createScore());
         arena.setWalls(createWalls());
 
         return arena;
@@ -27,9 +25,6 @@ public abstract class ArenaBuilder {
 
     protected abstract Player createPlayer();
 
-    protected abstract Timer createTimer();
-
-    protected abstract Score createScore();
 
     protected abstract List<Wall> createWalls();
 }

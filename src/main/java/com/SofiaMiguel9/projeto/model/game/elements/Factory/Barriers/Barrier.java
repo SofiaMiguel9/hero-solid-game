@@ -15,14 +15,12 @@ public abstract class Barrier implements FallingElement {
         this.speed = speed;
     }
 
+
     public abstract void draw(TextGraphics graphics);
 
     public abstract void applyEffects(Arena arena);
 
-    @Override
-    public void update() {
-        position.move(0, speed); // Move downwards based on speed
-    }
+
 
     @Override
     public Position getPosition() {

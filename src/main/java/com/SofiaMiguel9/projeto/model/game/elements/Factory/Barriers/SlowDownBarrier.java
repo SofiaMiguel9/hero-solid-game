@@ -13,6 +13,11 @@ public class SlowDownBarrier extends Barrier {
     }
 
     @Override
+    public void update() {
+
+    }
+
+    @Override
     public void draw(TextGraphics graphics){
 
     }

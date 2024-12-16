@@ -1,5 +1,6 @@
 package com.SofiaMiguel9.projeto.model.game.arena;
 
+import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.game.elements.Score;
@@ -75,4 +76,12 @@ public class Arena {
     public void setScore(Score score) {
         this.score = score;
     }
+
+    public boolean isEmpty(Position position) {
+        for (Wall wall : walls)
+            if (wall.getPosition().equals(position))
+                return false;
+        return true;
+    }
+
 }
