@@ -33,7 +33,7 @@ public class MenuController extends Controller<Menu> {
                     game.setState(new GuideState(new Guide()));
                 }
                 if (getModel().isSelectedStart()) {
-                    game.setState(new GameState(new LoaderArenaBuilder(10,10).createArena()));
+                    game.setState(new GameState(new LoaderArenaBuilder(20,17).createArena()));
                 }
         }
 

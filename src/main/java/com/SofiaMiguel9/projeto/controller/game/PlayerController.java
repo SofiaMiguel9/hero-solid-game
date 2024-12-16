@@ -27,7 +27,6 @@ public class PlayerController extends GameController {
 
         if (position.getX() > 0 && position.getX() < width - 1 && getModel().isEmpty(position)) {
             getModel().getPlayer().setPosition(position);
-            getModel().decreaseTimer(1);
         }
     }
 

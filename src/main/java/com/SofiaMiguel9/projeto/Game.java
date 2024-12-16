@@ -44,7 +44,7 @@ public class Game {
 
             // Sleep for a short duration to control the frame rate
             try {
-                Thread.sleep(50);
+                Thread.sleep(120);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt(); // Restore interrupted status
             }

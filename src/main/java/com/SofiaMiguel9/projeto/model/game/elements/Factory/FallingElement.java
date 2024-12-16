@@ -8,8 +8,6 @@ public interface FallingElement {
 
     void update();
 
-    void draw(TextGraphics graphics);
-
     Position getPosition();
 
     int getSpeed();
@@ -17,4 +15,5 @@ public interface FallingElement {
     boolean collidesWith(Player player);
 
 
+    void setPosition(int x, double v);
 }
