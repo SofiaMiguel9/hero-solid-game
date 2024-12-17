@@ -1,9 +1,11 @@
 package com.SofiaMiguel9.projeto.gui;
 
-
 import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ShieldPowerup;
 
 import java.io.IOException;
 
@@ -23,9 +25,7 @@ public interface GUI {
 
     void drawTimer();
 
-
     void drawPlayer(Position position);
-
 
     void drawWall(Position position);
 
@@ -33,9 +33,11 @@ public interface GUI {
 
     void drawSpikeBarrier(SpikeBarrier spikeBarrier);
 
+    void drawClockPowerUp(ClockPowerup clockPowerup);
+
+    void drawStarPowerUp(StarPowerup starPowerup);
+
+    void drawShieldPowerUp(ShieldPowerup shieldPowerup);
 
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT};
-
-
-
 }

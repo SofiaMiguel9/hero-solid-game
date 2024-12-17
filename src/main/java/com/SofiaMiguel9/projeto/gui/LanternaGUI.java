@@ -3,6 +3,9 @@ package com.SofiaMiguel9.projeto.gui;
 import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ShieldPowerup;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -150,10 +153,7 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawWallBarrier(WallBarrier wallBarrier) {
-        // Get the width of the barrier from the WallBarrier object
         int width = wallBarrier.getWidth();
-
-        // Draw the barrier horizontally, covering the specified width
         for (int i = 0; i < width; i++) {
             drawCharacter(wallBarrier.getPosition().getX() + i, wallBarrier.getPosition().getY(), '-', "#FFFFFF");
         }
@@ -161,14 +161,24 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawSpikeBarrier(SpikeBarrier spikeBarrier) {
-        // Get the width of the barrier from the WallBarrier object
         int width = spikeBarrier.getWidth();
-
-        // Draw the barrier horizontally, covering the specified width
         for (int i = 0; i < width; i++) {
             drawCharacter(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY(), '*', "#898989");
         }
     }
 
+    @Override
+    public void drawClockPowerUp(ClockPowerup clockPowerup) {
+        drawCharacter(clockPowerup.getPosition().getX(), clockPowerup.getPosition().getY(), 'C', "#00FFFF");
+    }
 
+    @Override
+    public void drawStarPowerUp(StarPowerup starPowerup) {
+        drawCharacter(starPowerup.getPosition().getX(), starPowerup.getPosition().getY(), 'S', "#FFFF00");
+    }
+
+    @Override
+    public void drawShieldPowerUp(ShieldPowerup shieldPowerup) {
+        drawCharacter(shieldPowerup.getPosition().getX(), shieldPowerup.getPosition().getY(), 'P', "#00FF00");
+    }
 }

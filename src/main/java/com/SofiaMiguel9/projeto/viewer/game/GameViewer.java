@@ -14,6 +14,14 @@ import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.WallViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.SpikeBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.WallBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.FallingElementViewer;
+import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpViewer.ClockPowerupViewer;
+import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpViewer.StarPowerupViewer;
+import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpViewer.ShieldPowerupViewer;
+
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ShieldPowerup;
+
 
 import java.util.List;
 
@@ -32,14 +40,18 @@ public class GameViewer extends  Viewer<Arena> {
         // Draw each falling element
         for (FallingElement fallingElement : getModel().getFallingElementList()) {
             if (fallingElement instanceof WallBarrier) {
-                // Use WallBarrierViewer for WallBarrier
                 drawWallBarrier(gui, (WallBarrier) fallingElement);
             } else if (fallingElement instanceof SpikeBarrier) {
-                // Use SpikeBarrierViewer for SpikeBarrier
                 drawSpikeBarrier(gui, (SpikeBarrier) fallingElement);
+            } else if (fallingElement instanceof ClockPowerup) {
+                drawClockPowerUp(gui, (ClockPowerup) fallingElement);
+            } else if (fallingElement instanceof StarPowerup) {
+                drawStarPowerUp(gui, (StarPowerup) fallingElement);
+            } else if (fallingElement instanceof ShieldPowerup) {
+                drawShieldPowerUp(gui, (ShieldPowerup) fallingElement);
             }
-            // Add more cases for other FallingElement types if necessary
         }
+
 
         // Draw timer and score
         gui.drawText(new Position(22, 7), "TIMER:" + getModel().getTimer(), "#0000FF");
@@ -54,6 +66,21 @@ public class GameViewer extends  Viewer<Arena> {
     private void drawSpikeBarrier(GUI gui, SpikeBarrier spikeBarrier) {
         new SpikeBarrierViewer().draw(spikeBarrier, gui);
     }
+
+    // method for powerups
+
+    private void drawClockPowerUp(GUI gui, ClockPowerup clockPowerup) {
+        new ClockPowerupViewer().draw(clockPowerup, gui);
+    }
+
+    private void drawStarPowerUp(GUI gui, StarPowerup starPowerup) {
+        new StarPowerupViewer().draw(starPowerup, gui);
+    }
+
+    private void drawShieldPowerUp(GUI gui, ShieldPowerup shieldPowerup) {
+        new ShieldPowerupViewer().draw(shieldPowerup, gui);
+    }
+
 
     // General method for drawing elements (for other types)
     private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementViewer<T> viewer) {
