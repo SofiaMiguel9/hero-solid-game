@@ -15,8 +15,10 @@ import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.PlayerViewer;
 import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.WallViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.SpikeBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.WallBarrierViewer;
+
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerupViewer.ClockPowerupViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerupViewer.MissilePowerupViewer;
+
 
 import java.util.List;
 
@@ -36,6 +38,7 @@ public class GameViewer extends Viewer<Arena> {
         // Desenha elementos em queda
         for (FallingElement fallingElement : getModel().getFallingElementList()) {
             if (fallingElement instanceof WallBarrier) {
+
                 new WallBarrierViewer().draw((WallBarrier) fallingElement, gui);
             } else if (fallingElement instanceof SpikeBarrier) {
                 new SpikeBarrierViewer().draw((SpikeBarrier) fallingElement, gui);
@@ -46,12 +49,15 @@ public class GameViewer extends Viewer<Arena> {
             }
         }
 
-        // Desenha o timer e o score
+     
+
         gui.drawText(new Position(22, 7), "TIMER:" + getModel().getTimer(), "#0000FF");
         gui.drawText(new Position(22, 2), "SCORE:" + getModel().getScore(), "#0000FF");
     }
 
+
     // Métodos genéricos corrigidos
+
     private <T extends Element> void drawElements(GUI gui, List<T> elements, ElementViewer<T> viewer) {
         for (T element : elements) {
             drawElement(gui, element, viewer);

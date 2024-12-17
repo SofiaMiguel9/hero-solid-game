@@ -3,6 +3,9 @@ package com.SofiaMiguel9.projeto.gui;
 import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ShieldPowerup;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -25,8 +28,10 @@ public class LanternaGUI implements GUI {
     private final TextGraphics textGraphics;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
+
         // Carrega a fonte NotoSansMono e aplica ao terminal
         AWTTerminalFontConfiguration fontConfig = loadFont("fonts/NotoSansMono.ttf", 25);
+
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
         this.textGraphics = screen.newTextGraphics();
@@ -49,17 +54,26 @@ public class LanternaGUI implements GUI {
         return terminalFactory.createTerminal();
     }
 
+
     private AWTTerminalFontConfiguration loadFont(String fontPath, float size) throws FontFormatException, IOException {
         URL resource = getClass().getClassLoader().getResource(fontPath);
+
         if (resource == null) {
-            throw new IOException("Font file not found in classpath: " + fontPath);
+            throw new IOException("Font file not found in classpath: fonts/FiraMono-Regular.ttf");
         }
 
+        // Create the font from the InputStream
         try (InputStream fontStream = resource.openStream()) {
+
             Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream).deriveFont(size);
+
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(font);
-            return AWTTerminalFontConfiguration.newInstance(font);
+
+            // Derive the font with the desired style and size
+            Font loadedFont = font.deriveFont(Font.PLAIN, 25);
+            AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
+            return fontConfig;
         }
     }
 
@@ -107,6 +121,8 @@ public class LanternaGUI implements GUI {
         textGraphics.putString(position.getX(), position.getY(), text);
     }
 
+
+
     @Override
     public void drawScore() {
         // Implementação futura
@@ -129,15 +145,19 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawWallBarrier(WallBarrier wallBarrier) {
+
         for (int i = 0; i < wallBarrier.getWidth(); i++) {
             drawText(new Position(wallBarrier.getPosition().getX() + i, wallBarrier.getPosition().getY()), "-", "#FFFFFF");
+
         }
     }
 
     @Override
     public void drawSpikeBarrier(SpikeBarrier spikeBarrier) {
+
         for (int i = 0; i < spikeBarrier.getWidth(); i++) {
             drawText(new Position(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY()), "*", "#898989");
         }
     }
+
 }

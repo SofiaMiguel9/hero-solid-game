@@ -6,6 +6,7 @@ import com.SofiaMiguel9.projeto.model.game.elements.Element;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
 
+
 public class ClockPowerup extends Element implements FallingElement {
     private final int speed;
 
@@ -28,15 +29,18 @@ public class ClockPowerup extends Element implements FallingElement {
     // Aplica o efeito do powerup ao Arena
     public void applyEffect(Arena arena) {
         arena.activateClockPowerup();
+
     }
 
     @Override
     public boolean collidesWith(Player player) {
+
         return this.getPosition().equals(player.getPosition());
     }
 
     @Override
     public void setPosition(int x, double y) {
         this.setPosition(new Position(x, (int) y));
+
     }
 }

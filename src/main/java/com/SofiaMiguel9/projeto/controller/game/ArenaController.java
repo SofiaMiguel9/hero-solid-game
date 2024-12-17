@@ -6,6 +6,7 @@ import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
+
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
 import com.SofiaMiguel9.projeto.state.MenuState;
@@ -18,8 +19,10 @@ import java.util.Random;
 public class ArenaController extends GameController {
     private long lastTimerDecrementTime = 0;
     private final PlayerController playerController;
+
     private long lastSpawnTime = 0;
     private final long spawnCooldown = 2000;
+
     private final long timerDecrementInterval = 1000;
 
     public ArenaController(Arena arena) {
@@ -54,6 +57,7 @@ public class ArenaController extends GameController {
             spawnRandomElement();
             lastSpawnTime = currentTime;
         }
+
 
         // Atualiza elementos em queda
         getModel().updateFallingElements();
@@ -126,5 +130,6 @@ public class ArenaController extends GameController {
                 }
             }
         }
+
     }
 }
