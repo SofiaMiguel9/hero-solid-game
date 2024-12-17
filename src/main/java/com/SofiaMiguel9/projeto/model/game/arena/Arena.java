@@ -164,7 +164,7 @@ public class Arena {
 
     public void spawnClockPowerup() {
         Random rand = new Random();
-        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        int x = rand.nextInt(width-2)+1;  // Random x position within the arena's width
         ClockPowerup clockPowerup = new ClockPowerup(new Position(x, 0), 1);
         fallingElementList.add(clockPowerup);
     }
@@ -179,14 +179,14 @@ public class Arena {
 
     public void spawnStarPowerup() {
         Random rand = new Random();
-        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        int x = rand.nextInt(width-2)+1;  // Random x position within the arena's width
         StarPowerup starPowerup = new StarPowerup(new Position(x,0),1);
         fallingElementList.add(starPowerup);
     }
 
     public void spawnShieldPowerup(){
         Random rand = new Random();
-        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        int x = rand.nextInt(width-2)+1;  // Random x position within the arena's width
         ShieldPowerup shieldPowerup = new ShieldPowerup(new Position(x,0),1);
         fallingElementList.add(shieldPowerup);
     }
