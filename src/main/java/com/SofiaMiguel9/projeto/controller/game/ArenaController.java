@@ -64,7 +64,7 @@ public class ArenaController extends GameController {
 
         // Example formula: Reduce spawn cooldown as score increases
         // Starts at 2000ms, decreases linearly but stops at MIN_SPAWN_COOLDOWN
-        spawnCooldown = Math.max(MIN_SPAWN_COOLDOWN, 2000 - (score*5));
+        spawnCooldown = Math.max(MIN_SPAWN_COOLDOWN, 2000 - (score*2));
 
         System.out.println("Current score: " + score + ", Spawn Cooldown: " + spawnCooldown + "ms"); // Debugging output
     }
@@ -90,7 +90,7 @@ public class ArenaController extends GameController {
                     break;
                 case 4:
                 case 5:
-                    arena.spawnSlowmoPowerup();
+                    arena.spawnShieldPowerup();
                     break;
                 case 6:
                     arena.spawnStarPowerup();

@@ -131,12 +131,12 @@ public class Arena {
     }
 
 
-    public void spawnSlowmoPowerup() {
+    /*public void spawnSlowmoPowerup() {
         Random rand = new Random();
         int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
         SlowmoPowerup slowmoPowerup = new SlowmoPowerup(new Position(x, 0),1);
         fallingElementList.add(slowmoPowerup);
-    }
+    }*/
 
     public void spawnStarPowerup() {
         Random rand = new Random();
@@ -190,7 +190,7 @@ public class Arena {
 
                 // Shield powerup activation
                 if (fallingElement instanceof ShieldPowerup) {
-                    player.activateShield(100); // Activate shield for 10 seconds (600 ticks)
+                    player.activateShield(60); // Activate shield for 10 seconds (600 ticks)
                     toRemove.add(fallingElement);
                     continue;
                 }
@@ -213,7 +213,7 @@ public class Arena {
                 if (fallingElement instanceof ClockPowerup) {
                     if (fallingElement.collidesWith(player)) {
                         System.out.println("Clock Powerup collected!");
-                        increaseTimer(10); // Increase timer by 10 seconds
+                        increaseTimer(20); // Increase timer by 10 seconds
                         toRemove.add(fallingElement); // Mark the Clock Powerup for removal
                     }
                 }
@@ -221,7 +221,7 @@ public class Arena {
                     if (fallingElement.collidesWith(player)) {
                         increaseTimer(30); // Increase timer by 10 seconds
                         increaseScore(50);
-                        player.activateShield(150);
+                        player.activateShield(100);
                         toRemove.add(fallingElement); // Mark the Clock Powerup for removal
                     }
                 }
@@ -230,6 +230,5 @@ public class Arena {
         }
         fallingElementList.removeAll(toRemove);
     }
-
 
 }
