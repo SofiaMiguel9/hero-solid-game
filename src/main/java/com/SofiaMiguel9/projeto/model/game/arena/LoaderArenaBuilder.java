@@ -68,6 +68,7 @@ public class LoaderArenaBuilder extends ArenaBuilder {
         return walls;
     }
 
+
     @Override
     protected void spawnWallBarrier() {
         Random rand = new Random();

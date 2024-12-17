@@ -117,21 +117,17 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawText(Position position, String text, String color) {
-        textGraphics.setForegroundColor(TextColor.Factory.fromString(color));
-        textGraphics.putString(position.getX(), position.getY(), text);
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.putString(position.getX(), position.getY(), text);
     }
 
-
-
-    @Override
-    public void drawScore() {
-        // Implementação futura
+    public void drawCharacter(int x, int y, char c, String color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.putString(x,y,""+ c);
     }
 
-    @Override
-    public void drawTimer() {
-        // Implementação futura
-    }
 
     @Override
     public void drawPlayer(Position position) {
@@ -140,8 +136,10 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawWall(Position position) {
-        drawText(position, "#", "#FFFFFF");
+        drawCharacter(position.getX(), position.getY(), '#', "#FFFFFF");
     }
+
+
 
     @Override
     public void drawWallBarrier(WallBarrier wallBarrier) {
@@ -158,6 +156,21 @@ public class LanternaGUI implements GUI {
         for (int i = 0; i < spikeBarrier.getWidth(); i++) {
             drawText(new Position(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY()), "*", "#898989");
         }
+    }
+
+    @Override
+    public void drawClockPowerUp(ClockPowerup clockPowerup) {
+
+    }
+
+    @Override
+    public void drawShieldPowerUp(ShieldPowerup shieldPowerup) {
+
+    }
+
+    @Override
+    public void drawStarPowerUp(StarPowerup starPowerup) {
+        drawCharacter(starPowerup.getPosition().getX(), starPowerup.getPosition().getY(), 'S', "#898989");
     }
 
 }

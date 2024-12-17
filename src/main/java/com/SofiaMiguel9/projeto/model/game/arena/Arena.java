@@ -41,7 +41,7 @@ public class Arena {
     public Arena() {
         this.width = 20;
         this.height = 20;
-        this.timer = 60;  // Timer padrão (60 segundos)
+        this.timer = 40;  // Timer padrão (60 segundos)
         this.score = 0;   // Score inicial
         this.player = new Player(); // Inicializa o jogador
         this.walls = new ArrayList<>();

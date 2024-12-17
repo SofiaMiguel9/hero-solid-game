@@ -21,10 +21,6 @@ public interface GUI {
 
     void drawText(Position position, String text, String color);
 
-    void drawScore();
-
-    void drawTimer();
-
     void drawPlayer(Position position);
 
     void drawWall(Position position);
@@ -35,11 +31,10 @@ public interface GUI {
 
     void drawClockPowerUp(ClockPowerup clockPowerup);
 
-    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT, USE_POWERUP};
-
-
-
     void drawShieldPowerUp(ShieldPowerup shieldPowerup);
 
-    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT};
+    void drawStarPowerUp(StarPowerup starPowerup);
+
+    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT, USE_POWERUP};
+
 }
