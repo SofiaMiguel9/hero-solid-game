@@ -43,10 +43,10 @@ public class LoaderArenaBuilder extends ArenaBuilder {
 
     @Override
     protected Player createPlayer() {
-        // Positioning the player at the center horizontally and near the bottom vertically
+        // Cria uma nova instância de Player com a posição no centro
         int X = width / 2;
         int Y = height - 2;
-        return new Player(X, Y);
+        return new Player(new Position(X, Y)); // Chama o construtor correto de Player
     }
 
     @Override
@@ -55,18 +55,19 @@ public class LoaderArenaBuilder extends ArenaBuilder {
 
         // Top and bottom walls
         for (int x = 0; x < width; x++) {
-            walls.add(new Wall(x, 0)); // Top wall
-            walls.add(new Wall(x, height - 1)); // Bottom wall
+            walls.add(new Wall(new Position(x, 0))); // Top wall
+            walls.add(new Wall(new Position(x, height - 1))); // Bottom wall
         }
 
         // Left and right walls
         for (int y = 0; y < height; y++) {
-            walls.add(new Wall(0, y)); // Left wall
-            walls.add(new Wall(width - 1, y)); // Right wall
+            walls.add(new Wall(new Position(0, y))); // Left wall
+            walls.add(new Wall(new Position(width - 1, y))); // Right wall
         }
 
         return walls;
     }
+
 
     @Override
     protected void spawnWallBarrier() {
@@ -88,14 +89,10 @@ public class LoaderArenaBuilder extends ArenaBuilder {
         fallingElementList.add(wallBarrier);  // Add the wall barrier to the falling elements list
     }
 
-
     @Override
     protected void updateFallingElements() {
         for (FallingElement fallingElement : fallingElementList) {
             fallingElement.update(); // Update each falling element's position
         }
     }
-
-
-
 }
