@@ -5,10 +5,7 @@ import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertContr
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.SlowmoPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.*;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.game.elements.Wall;
 
@@ -62,6 +59,10 @@ public class Arena {
             timer = 0;  // Timer should not go negative
         }
         System.out.println("Timer decreased by " + amount + ". New timer: " + timer); // Debugging
+    }
+
+    public void increaseTimer(int amount){
+        timer+= amount;
     }
 
 
@@ -144,40 +145,33 @@ public class Arena {
         fallingElementList.add(starPowerup);
     }
 
-
-
-    public void updateFallingElements() {
-        for (FallingElement fallingElement : fallingElementList) {
-            fallingElement.update(); // Update each falling element's position
-        }
-        removeOffscreenElements();
+    public void spawnShieldPowerup(){
+        Random rand = new Random();
+        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        ShieldPowerup shieldPowerup = new ShieldPowerup(new Position(x,0),1);
+        fallingElementList.add(shieldPowerup);
     }
 
-
-    public void checkCollisions() {
-        // Loop through all falling elements (barriers)
+    public void updateFallingElements() {
         List<FallingElement> toRemove = new ArrayList<>();
+
         for (FallingElement fallingElement : fallingElementList) {
-            // Check if the falling element is a barrier (Wall, InvertControllerBarrier, SpikeBarrier)
-            if (fallingElement instanceof WallBarrier || fallingElement instanceof InvertControllerBarrier || fallingElement instanceof SpikeBarrier) {
-                // Check if the barrier collides with the player
-                if (fallingElement.collidesWith(player)) {
-                    // Collision detected, decrease the timer
-                    System.out.println("Collision detected with: " + fallingElement.getClass().getSimpleName()); // Debugging
+            fallingElement.update();
 
-                    // Handle timer decrement based on barrier type
-                    if (fallingElement instanceof SpikeBarrier) {
-                        decreaseTimer(15); // Spike barriers decrease the timer by 15 seconds
-                    } else {
-                        decreaseTimer(5);  // Other barriers decrease the timer by 5 seconds
-                    }
-
-                    toRemove.add(fallingElement); // Mark for removal
+            if (fallingElement.getPosition().getY() > height - 2) {
+                if (fallingElement instanceof WallBarrier ||
+                        fallingElement instanceof SpikeBarrier ||
+                        fallingElement instanceof InvertControllerBarrier) {
+                    increaseScore(10);
+                    increaseTimer(5);
                 }
+                toRemove.add(fallingElement);
             }
         }
 
-        // Remove the marked elements after the collision check
+        // Update the player's shield timer
+        player.updateShield();
+
         fallingElementList.removeAll(toRemove);
     }
 
@@ -186,14 +180,47 @@ public class Arena {
 
 
 
-    public void removeOffscreenElements() {
+
+    public void checkCollisions() {
         List<FallingElement> toRemove = new ArrayList<>();
-        for (FallingElement element : fallingElementList) {
-            if (element.getPosition().getY() > height-2) {
-                toRemove.add(element); // Mark for removal
+
+        for (FallingElement fallingElement : fallingElementList) {
+            if (fallingElement.collidesWith(player)) {
+                System.out.println("Collision with: " + fallingElement.getClass().getSimpleName());
+
+                // Shield powerup activation
+                if (fallingElement instanceof ShieldPowerup) {
+                    player.activateShield(100); // Activate shield for 10 seconds (600 ticks)
+                    toRemove.add(fallingElement);
+                    continue;
+                }
+
+                // Barriers
+                if (fallingElement instanceof WallBarrier ||
+                        fallingElement instanceof SpikeBarrier ||
+                        fallingElement instanceof InvertControllerBarrier) {
+                    if (player.hasShield()) {
+                        System.out.println("Shield absorbed the collision!");
+                    } else {
+                        if (fallingElement instanceof SpikeBarrier) {
+                            decreaseTimer(15);
+                        } else {
+                            decreaseTimer(5);
+                        }
+                    }
+                    toRemove.add(fallingElement);
+                }
+            }
+            if (fallingElement instanceof ClockPowerup) {
+                if (fallingElement.collidesWith(player)) {
+                    System.out.println("Clock Powerup collected!");
+                    increaseTimer(10); // Increase timer by 10 seconds
+                    toRemove.add(fallingElement); // Mark the Clock Powerup for removal
+                }
             }
         }
-        fallingElementList.removeAll(toRemove); // Remove the offscreen elements
+        fallingElementList.removeAll(toRemove);
     }
+
 
 }

@@ -4,10 +4,7 @@ import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertControllerBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.SlowmoPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.*;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.ClockPowerupViewer;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
@@ -184,12 +181,17 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawStarPowerUp(StarPowerup starPowerup) {
-        drawCharacter(starPowerup.getPosition().getX(), starPowerup.getPosition().getY(), 'S', "#FFFF00");
+        drawCharacter(starPowerup.getPosition().getX(), starPowerup.getPosition().getY(), '!', "#FFFF00");
     }
 
     @Override
     public void drawSlowmoPowerUp(SlowmoPowerup slowmoPowerup) {
         drawCharacter(slowmoPowerup.getPosition().getX(), slowmoPowerup.getPosition().getY(), 'T', "#FFA500");
+    }
+
+    @Override
+    public void drawShieldPowerUp(ShieldPowerup shieldPowerup) {
+        drawCharacter(shieldPowerup.getPosition().getX(), shieldPowerup.getPosition().getY(), 'S', "#11114E");
     }
 
 

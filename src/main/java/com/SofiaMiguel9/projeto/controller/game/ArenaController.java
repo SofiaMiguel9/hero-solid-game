@@ -14,8 +14,9 @@ public class ArenaController extends GameController {
     private long lastTimerDecrementTime = 0;
     private final PlayerController playerController;
     private long lastSpawnTime = 0; // Track the last spawn time
-    private final long spawnCooldown = 2000;
+    private final double spawnCooldown = 2000;
     private final long timerDecrementInterval = 1000;
+    private double difficulty;
 
     public ArenaController(Arena arena) {
         super(arena);
@@ -24,6 +25,7 @@ public class ArenaController extends GameController {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
+
         long currentTime = System.currentTimeMillis();
 
         // Check for game end or player quit
@@ -58,7 +60,7 @@ public class ArenaController extends GameController {
     private void spawnRandomFallingElement() {
         Arena arena = getModel();
         Random rand = new Random();
-        int choice = rand.nextInt(10); // Random number between 0-9
+        int choice = rand.nextInt(11); // Random number between 0-9
         switch (choice) {
             // Barriers (more frequent)
             case 0:
@@ -86,6 +88,9 @@ public class ArenaController extends GameController {
                 break;
             case 9:
                 arena.spawnStarPowerup();
+                break;
+            case 10:
+                arena.spawnShieldPowerup();
                 break;
         }
     }

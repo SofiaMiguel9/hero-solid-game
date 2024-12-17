@@ -33,8 +33,13 @@ public class StarPowerup implements FallingElement {
 
     @Override
     public boolean collidesWith(Player player) {
+        // Check if the player's position overlaps with the powerup
+        int playerX = player.getPosition().getX();
+        int playerY = player.getPosition().getY();
+        int powerupX = this.position.getX();
+        int powerupY = this.position.getY();
 
-        return false;
+        return playerX == powerupX && playerY == powerupY;
     }
 
     @Override

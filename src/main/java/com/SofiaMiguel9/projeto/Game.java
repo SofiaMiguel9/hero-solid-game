@@ -26,7 +26,7 @@ public class Game {
     }
 
     private void start() throws IOException {
-        long lastTime = System.currentTimeMillis(); // Tempo inicial
+        long lastTime = System.currentTimeMillis();     // Tempo inicial
 
         // Loop principal do jogo
         while (this.state != null) {
@@ -36,7 +36,6 @@ public class Game {
 
             // Chama o método step do estado atual
             state.step(this, gui, deltaTime);
-
             // Atualiza a interface gráfica
             gui.refresh();
 

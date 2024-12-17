@@ -5,10 +5,7 @@ import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertControllerBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.SlowmoPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.*;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.ClockPowerupViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.MissilePowerupViewer;
 
@@ -45,6 +42,8 @@ public interface GUI {
     void drawStarPowerUp(StarPowerup starPowerup);
 
     void drawSlowmoPowerUp(SlowmoPowerup slowmoPowerup);
+
+    void drawShieldPowerUp(ShieldPowerup shieldPowerup);
 
 
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT};

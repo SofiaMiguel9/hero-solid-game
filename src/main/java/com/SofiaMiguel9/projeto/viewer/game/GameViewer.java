@@ -8,10 +8,7 @@ import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertContr
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.SlowmoPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.*;
 import com.SofiaMiguel9.projeto.viewer.Viewer;
 import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.ElementViewer;
 import com.SofiaMiguel9.projeto.viewer.game.ElementViewer.PlayerViewer;
@@ -20,10 +17,7 @@ import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.SpikeBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.BarriersViewer.WallBarrierViewer;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.FallingElementViewer;
-import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.ClockPowerupViewer;
-import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.MissilePowerupViewer;
-import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.SlowmoPowerupViewer;
-import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.StarPowerupViewer;
+import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.*;
 
 import java.util.List;
 
@@ -62,6 +56,9 @@ public class GameViewer extends  Viewer<Arena> {
 
             } else if (fallingElement instanceof StarPowerup){
                 drawStarPowerup(gui, (StarPowerup) fallingElement);
+            } else if (fallingElement instanceof ShieldPowerup) {
+                drawShielPowerup(gui, (ShieldPowerup) fallingElement);
+
             }
             // Add more cases for other FallingElement types if necessary
         }
@@ -100,6 +97,9 @@ public class GameViewer extends  Viewer<Arena> {
         new StarPowerupViewer().draw(starPowerup,gui);
     }
 
+    private void drawShielPowerup(GUI gui, ShieldPowerup shieldPowerup){
+        new ShieldPowerupViewer().draw(shieldPowerup,gui);
+    }
 
 
 
