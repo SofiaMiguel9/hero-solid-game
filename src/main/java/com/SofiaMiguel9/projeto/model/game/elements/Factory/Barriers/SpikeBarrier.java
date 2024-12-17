@@ -36,8 +36,17 @@ public class SpikeBarrier implements FallingElement {
 
     @Override
     public boolean collidesWith(Player player) {
+        // Get player's position
+        Position playerPos = player.getPosition();
 
-        return false;
+        // Check if the player's Y position matches the barrier's Y position
+        if (playerPos.getY() == position.getY()) {
+            // Check if the player's X position is within the range of the barrier's width
+            if (playerPos.getX() >= position.getX() && playerPos.getX() < position.getX() + width) {
+                return true; // Collision detected
+            }
+        }
+        return false; // No collision
     }
 
     @Override

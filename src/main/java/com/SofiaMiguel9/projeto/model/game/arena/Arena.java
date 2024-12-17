@@ -59,9 +59,11 @@ public class Arena {
     public void decreaseTimer(int amount) {
         timer -= amount;
         if (timer < 0) {
-            timer = 0;
+            timer = 0;  // Timer should not go negative
         }
+        System.out.println("Timer decreased by " + amount + ". New timer: " + timer); // Debugging
     }
+
 
 
     public void increaseScore(int amount) {
@@ -150,6 +152,38 @@ public class Arena {
         }
         removeOffscreenElements();
     }
+
+
+    public void checkCollisions() {
+        // Loop through all falling elements (barriers)
+        List<FallingElement> toRemove = new ArrayList<>();
+        for (FallingElement fallingElement : fallingElementList) {
+            // Check if the falling element is a barrier (Wall, InvertControllerBarrier, SpikeBarrier)
+            if (fallingElement instanceof WallBarrier || fallingElement instanceof InvertControllerBarrier || fallingElement instanceof SpikeBarrier) {
+                // Check if the barrier collides with the player
+                if (fallingElement.collidesWith(player)) {
+                    // Collision detected, decrease the timer
+                    System.out.println("Collision detected with: " + fallingElement.getClass().getSimpleName()); // Debugging
+
+                    // Handle timer decrement based on barrier type
+                    if (fallingElement instanceof SpikeBarrier) {
+                        decreaseTimer(15); // Spike barriers decrease the timer by 15 seconds
+                    } else {
+                        decreaseTimer(5);  // Other barriers decrease the timer by 5 seconds
+                    }
+
+                    toRemove.add(fallingElement); // Mark for removal
+                }
+            }
+        }
+
+        // Remove the marked elements after the collision check
+        fallingElementList.removeAll(toRemove);
+    }
+
+
+
+
 
 
     public void removeOffscreenElements() {

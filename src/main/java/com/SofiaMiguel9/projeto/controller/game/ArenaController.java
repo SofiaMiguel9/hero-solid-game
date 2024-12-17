@@ -6,7 +6,6 @@ import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
 import com.SofiaMiguel9.projeto.state.MenuState;
-import com.googlecode.lanterna.graphics.TextGraphics;
 
 import java.io.IOException;
 import java.util.Random;
@@ -38,7 +37,7 @@ public class ArenaController extends GameController {
 
         // Decrease timer at regular intervals
         if (currentTime - lastTimerDecrementTime >= timerDecrementInterval) {
-            getModel().decreaseTimer(1);
+            getModel().decreaseTimer(1);  // Regular timer decrement (every second)
             lastTimerDecrementTime = currentTime;
         }
 
@@ -48,10 +47,11 @@ public class ArenaController extends GameController {
             lastSpawnTime = currentTime;
         }
 
+        // Check for collisions (barriers hitting the player)
+        getModel().checkCollisions();  // This is where the timer should decrease on collision
+
         // Update falling elements (move them and remove offscreen)
         getModel().updateFallingElements();
-
-
     }
 
     // Separate method for spawning random barriers
@@ -89,6 +89,4 @@ public class ArenaController extends GameController {
                 break;
         }
     }
-
-
 }
