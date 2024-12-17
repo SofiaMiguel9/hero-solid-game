@@ -6,22 +6,23 @@ import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ShieldPowerup;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
+
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
 import com.SofiaMiguel9.projeto.state.MenuState;
+
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class ArenaController extends GameController {
     private long lastTimerDecrementTime = 0;
     private final PlayerController playerController;
-    private long lastSpawnTime = 0; // Track the last spawn time
-    private final long spawnCooldown = 2000; // For barriers
 
-    private long lastPowerupTime = 0; // Track last powerup spawn
-    private final long powerupCooldown = 5000; // Time between powerup spawns
+    private long lastSpawnTime = 0;
+    private final long spawnCooldown = 2000;
+
     private final long timerDecrementInterval = 1000;
 
     public ArenaController(Arena arena) {
@@ -33,66 +34,102 @@ public class ArenaController extends GameController {
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         long currentTime = System.currentTimeMillis();
 
-        // Check for game end or player quit
+        // Verifica se o jogo termina
         if (action == GUI.ACTION.QUIT || getModel().getTimer() == 0) {
             game.setState(new MenuState(new Menu()));
             return;
         }
 
-        // Handle player actions
+        // Processa ações do jogador
         playerController.step(game, action, time);
 
-        // Decrease timer at regular intervals
+        // Atualizar timer
         if (currentTime - lastTimerDecrementTime >= timerDecrementInterval) {
             getModel().decreaseTimer(1);
             lastTimerDecrementTime = currentTime;
         }
 
-        // Spawn barriers at regular intervals
-        if (currentTime - lastSpawnTime >= spawnCooldown) {
-            spawnRandomBarrier();
+        // Ajusta cooldown baseado no efeito do ClockPowerup
+        long currentSpawnCooldown = getModel().isClockPowerupActive() ? spawnCooldown * 2 : spawnCooldown;
+
+        // Spawna barreiras e powerups
+        if (currentTime - lastSpawnTime >= currentSpawnCooldown) {
+            spawnRandomElement();
             lastSpawnTime = currentTime;
         }
 
-        // Spawn powerups at regular intervals
-        if (currentTime - lastPowerupTime >= powerupCooldown) {
-            spawnPowerup();
-            lastPowerupTime = currentTime;
-        }
 
-        // Update falling elements (move them and remove offscreen)
+        // Atualiza elementos em queda
         getModel().updateFallingElements();
-    }
 
-    private void spawnPowerup() {
-        Random random = new Random();
-        int powerupType = random.nextInt(3); // Choose a random powerup
-        FallingElement powerup;
+        // Verifica colisões com powerups
+        checkPowerupCollisions();
 
-        Position position = new Position(random.nextInt(getModel().getWidth()), 0);
-        switch (powerupType) {
-            case 0:
-                powerup = new ClockPowerup();
-                break;
-            case 1:
-                powerup = new StarPowerup();
-                break;
-            case 2:
-                powerup = new ShieldPowerup();
-                break;
-            default:
-                powerup = new ClockPowerup();
+        // Ativa míssil ao pressionar "M"
+        if (action == GUI.ACTION.USE_POWERUP) {
+            useMissile();
         }
-        powerup.setPosition(position.getX(), position.getY()); // Set position
-        getModel().getFallingElementList().add(powerup); // Add to arena
     }
 
-    private void spawnRandomBarrier() {
-        Random random = new Random();
-        Position position = new Position(random.nextInt(getModel().getWidth()), 0);
-        int speed = 1; // Default speed
-        int width = 3; // Default width
-        FallingElement barrier = new SpikeBarrier(position, speed, width); // Provide required arguments
-        getModel().getFallingElementList().add(barrier);
+    private void spawnRandomElement() {
+        Random rand = new Random();
+        double randomValue = rand.nextDouble();
+
+        if (randomValue < 0.3) {
+            getModel().spawnWallBarrier(); // 30% de chance de WallBarrier
+        } else if (randomValue < 0.6) {
+            getModel().spawnSpikeBarrier(); // 30% de chance de SpikeBarrier
+        } else if (randomValue < 0.8) {
+            spawnMissilePowerup(); // 20% de chance de MissilePowerup
+        } else {
+            spawnClockPowerup(); // 20% de chance de ClockPowerup
+        }
+    }
+
+    private void spawnMissilePowerup() {
+        Random rand = new Random();
+        int x = rand.nextInt(getModel().getWidth() - 1);
+        int speed = 1;
+        MissilePowerup missilePowerup = new MissilePowerup(new Position(x, 0), speed);
+        getModel().getFallingElementList().add(missilePowerup);
+    }
+
+    private void spawnClockPowerup() {
+        Random rand = new Random();
+        int x = rand.nextInt(getModel().getWidth() - 1);
+        int speed = 1;
+        ClockPowerup clockPowerup = new ClockPowerup(new Position(x, 0), speed);
+        getModel().getFallingElementList().add(clockPowerup);
+    }
+
+    private void checkPowerupCollisions() {
+        List<FallingElement> toRemove = new ArrayList<>();
+        for (FallingElement element : getModel().getFallingElementList()) {
+            if (element.collidesWith(getModel().getPlayer())) {
+                if (element instanceof MissilePowerup) {
+                    ((MissilePowerup) element).applyEffect(getModel().getPlayer());
+                } else if (element instanceof ClockPowerup) {
+                    ((ClockPowerup) element).applyEffect(getModel()); // Método corrigido
+                }
+                toRemove.add(element); // Remove o powerup após ser apanhado
+            }
+        }
+        getModel().getFallingElementList().removeAll(toRemove);
+    }
+
+    private void useMissile() {
+        if (getModel().getPlayer().hasMissile()) {
+            getModel().getPlayer().useMissile();
+
+            // Remove a barreira mais próxima
+            List<FallingElement> elements = getModel().getFallingElementList();
+            for (FallingElement element : elements) {
+                if (element != null) {
+                    elements.remove(element); // Remove o primeiro elemento encontrado
+                    break;
+                }
+            }
+        }
+
     }
 }

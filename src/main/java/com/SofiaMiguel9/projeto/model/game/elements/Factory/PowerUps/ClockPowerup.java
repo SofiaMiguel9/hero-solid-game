@@ -1,37 +1,46 @@
 package com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps;
 
-import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 import com.SofiaMiguel9.projeto.model.Position;
+import com.SofiaMiguel9.projeto.model.game.arena.Arena;
+import com.SofiaMiguel9.projeto.model.game.elements.Element;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
-import com.googlecode.lanterna.graphics.TextGraphics;
 
-public class ClockPowerup implements FallingElement {
-    private Position position; // Adiciona o campo posição
+
+public class ClockPowerup extends Element implements FallingElement {
+    private final int speed;
+
+    // Construtor correto: passa Position diretamente
+    public ClockPowerup(Position position, int speed) {
+        super(position); // Chama o construtor da classe pai com Position
+        this.speed = speed;
+    }
 
     @Override
     public void update() {
-        this.position = new Position(position.getX(), position.getY() + 1);
-    }
-
-
-    @Override
-    public Position getPosition() {
-        return position; // Retorna a posição armazenada
+        setPosition(new Position(getPosition().getX(), getPosition().getY() + speed));
     }
 
     @Override
     public int getSpeed() {
-        return 0; // Velocidade do power-up (pode ser ajustada)
+        return speed;
+    }
+
+    // Aplica o efeito do powerup ao Arena
+    public void applyEffect(Arena arena) {
+        arena.activateClockPowerup();
+
     }
 
     @Override
     public boolean collidesWith(Player player) {
-        return false; // Lógica de colisão (pode ser ajustada)
+
+        return this.getPosition().equals(player.getPosition());
     }
 
     @Override
-    public void setPosition(int x, double v) {
-        this.position = new Position(x, (int) v); // Define a posição
+    public void setPosition(int x, double y) {
+        this.setPosition(new Position(x, (int) y));
+
     }
 }

@@ -7,17 +7,19 @@ import com.SofiaMiguel9.projeto.viewer.Viewer;
 import com.SofiaMiguel9.projeto.viewer.menu.MenuViewer;
 
 public class MenuState extends State<Menu> {
-    public MenuState(Menu menu) {super(menu);}
+    public MenuState(Menu menu) {
+        super(menu);
+        stopMusic(); // Garante que a música anterior pare
+        musicPlayer.playMusic("menu_music.wav", true); // Toca a música do menu
+    }
 
     @Override
-    protected Viewer<Menu> getViewer() {
+    protected MenuViewer getViewer() {
         return new MenuViewer(getModel());
     }
 
     @Override
-    protected Controller<Menu> getController() {
+    protected MenuController getController() {
         return new MenuController(getModel());
     }
-
-
 }

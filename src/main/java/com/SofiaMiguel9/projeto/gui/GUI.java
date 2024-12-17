@@ -35,7 +35,9 @@ public interface GUI {
 
     void drawClockPowerUp(ClockPowerup clockPowerup);
 
-    void drawStarPowerUp(StarPowerup starPowerup);
+    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT, USE_POWERUP};
+
+
 
     void drawShieldPowerUp(ShieldPowerup shieldPowerup);
 

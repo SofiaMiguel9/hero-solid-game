@@ -2,6 +2,8 @@ package com.SofiaMiguel9.projeto.model.menu;
 
 import java.util.Arrays;
 import java.util.List;
+import com.SofiaMiguel9.projeto.viewer.menu.MusicPlayer;
+
 
 public class Menu {
     private final List<String> entries;

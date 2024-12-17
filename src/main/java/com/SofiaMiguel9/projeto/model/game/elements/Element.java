@@ -5,12 +5,13 @@ import com.SofiaMiguel9.projeto.model.Position;
 public class Element {
     private Position position;
 
-    public Element(int x, int y) {
-        this.position = new Position(x, y);
+    // Construtor
+    public Element(Position position) {
+        this.position = position;
     }
 
     public Position getPosition() {
-        return this.position;
+        return position;
     }
 
     public void setPosition(Position position) {

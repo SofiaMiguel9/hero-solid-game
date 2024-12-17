@@ -9,15 +9,17 @@ import com.SofiaMiguel9.projeto.viewer.game.GameViewer;
 public class GameState extends State<Arena> {
     public GameState(Arena arena) {
         super(arena);
+        stopMusic(); // Para a música anterior
+        musicPlayer.playMusic("game_music.wav", true); // Toca a música do jogo
     }
 
     @Override
-    protected Viewer<Arena> getViewer() {
+    protected GameViewer getViewer() {
         return new GameViewer(getModel());
     }
 
     @Override
-    protected Controller<Arena> getController() {
+    protected ArenaController getController() {
         return new ArenaController(getModel());
     }
 }
