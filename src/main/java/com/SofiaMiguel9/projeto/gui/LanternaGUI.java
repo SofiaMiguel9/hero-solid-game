@@ -165,7 +165,7 @@ public class LanternaGUI implements GUI {
         int width = invertControllerBarrier.getWidth();
 
         for (int i = 0; i < width; i++){
-            drawCharacter(invertControllerBarrier.getPosition().getX() + i, invertControllerBarrier.getPosition().getY(), '@', "#CC8899");
+            drawCharacter(invertControllerBarrier.getPosition().getX() + i, invertControllerBarrier.getPosition().getY(), '~', "#FFC0C9");
         }
     }
 
