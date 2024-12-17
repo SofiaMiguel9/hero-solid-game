@@ -44,7 +44,7 @@ public class ArenaController extends GameController {
 
         // Spawn barriers at regular intervals
         if (currentTime - lastSpawnTime >= spawnCooldown) {
-            spawnRandomBarrier();
+            spawnRandomFallingElement();
             lastSpawnTime = currentTime;
         }
 
@@ -55,18 +55,18 @@ public class ArenaController extends GameController {
     }
 
     // Separate method for spawning random barriers
-    private void spawnRandomBarrier() {
+    private void spawnRandomFallingElement() {
         Arena arena = getModel();
-
-        double randomValue = Math.random();
-
-        if (Math.random() < 0.33) {
-            arena.spawnWallBarrier();
-        } else if (randomValue >0.33 && randomValue <0.66){
-            arena.spawnSpikeBarrier();
-        }
-        else {
-            arena.spawnInvertControllerBarrier();
+        Random rand = new Random();
+        int choice = rand.nextInt(7); // Random number between 0-4
+        switch (choice) {
+            case 0: arena.spawnWallBarrier(); break;
+            case 1: arena.spawnSpikeBarrier(); break;
+            case 2: arena.spawnInvertControllerBarrier(); break;
+            case 3: arena.spawnMissilePowerup(); break;
+            case 4: arena.spawnClockPowerup(); break;
+            case 5: arena.spawnSlowmoPowerup(); break;
+            case 6: arena.spawnStarPowerup(); break;
         }
 
 

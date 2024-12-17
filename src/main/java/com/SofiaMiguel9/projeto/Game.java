@@ -4,51 +4,49 @@ import com.SofiaMiguel9.projeto.gui.LanternaGUI;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
 import com.SofiaMiguel9.projeto.state.MenuState;
 import com.SofiaMiguel9.projeto.state.State;
-
 import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
 public class Game {
-    private final LanternaGUI gui; // GUI for rendering
-    private State<?> state; // Current state of the game
+    private final LanternaGUI gui; // GUI para renderização
+    private State<?> state; // Estado atual do jogo
 
     public Game() throws FontFormatException, IOException, URISyntaxException {
-        this.gui = new LanternaGUI(55, 20); // Initialize the GUI
-        this.state = new MenuState(new Menu()); // Set the initial state to MenuState
+        this.gui = new LanternaGUI(55, 20); // Inicializa o GUI
+        this.state = new MenuState(new Menu()); // Define o estado inicial como MenuState
     }
 
-    public static void main(String[] args) throws FontFormatException, IOException, URISyntaxException{
-        new Game().start(); // Start the game
-
+    public static void main(String[] args) throws FontFormatException, IOException, URISyntaxException {
+        new Game().start(); // Inicia o jogo
     }
 
     public void setState(State<?> state) {
-        this.state = state; // Change the current state
+        this.state = state; // Muda o estado atual
     }
 
     private void start() throws IOException {
+        long lastTime = System.currentTimeMillis(); // Tempo inicial
 
-        // Main game loop
+        // Loop principal do jogo
         while (this.state != null) {
-            long lastTime = System.currentTimeMillis();
             long currentTime = System.currentTimeMillis();
-            long deltaTime = currentTime - lastTime; // Calculate time since last frame
+            long deltaTime = currentTime - lastTime; // Calcula o tempo entre frames
             lastTime = currentTime;
 
-            // Call the step method of the current state
+            // Chama o método step do estado atual
             state.step(this, gui, deltaTime);
 
-            // Refresh the GUI to show the latest changes
+            // Atualiza a interface gráfica
             gui.refresh();
 
-            // Sleep for a short duration to control the frame rate
+            // Pequena pausa para controlar a taxa de frames
             try {
                 Thread.sleep(120);
             } catch (InterruptedException e) {
-                Thread.currentThread().interrupt(); // Restore interrupted status
+                Thread.currentThread().interrupt(); // Restaura o status interrompido
             }
         }
-        gui.close(); // Close the GUI when the game ends
+        gui.close(); // Fecha a GUI quando o jogo termina
     }
 }

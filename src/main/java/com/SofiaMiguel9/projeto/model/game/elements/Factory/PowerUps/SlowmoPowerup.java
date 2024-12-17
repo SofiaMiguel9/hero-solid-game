@@ -7,32 +7,38 @@ import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class SlowmoPowerup implements FallingElement {
+    private Position position;
+    private int speed;// New field to control the width of the barrier
 
+    public SlowmoPowerup(Position position, int speed) {
+        this.position = position;
+        this.speed = speed;
+    }
 
     @Override
     public void update() {
-
+        position = new Position(position.getX(), position.getY() + speed);
     }
-
-
 
     @Override
     public Position getPosition() {
-        return null;
+        return position;
     }
 
     @Override
     public int getSpeed() {
-        return 0;
+        return speed;
     }
+
 
     @Override
     public boolean collidesWith(Player player) {
+
         return false;
     }
 
     @Override
-    public void setPosition(int x, double v) {
-
+    public void setPosition(int x, double y) {
+        this.position = new Position(x, (int) y); // Update the position
     }
 }

@@ -4,6 +4,11 @@ import com.SofiaMiguel9.projeto.model.Position;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertControllerBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.SlowmoPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
+import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.ClockPowerupViewer;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
@@ -111,25 +116,12 @@ public class LanternaGUI implements GUI {
         screen.clear();
     }
 
+
     @Override
     public void drawText(Position position, String text, String color) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(color));
         tg.putString(position.getX(), position.getY(), text);
-    }
-
-
-
-
-
-    @Override
-    public void drawScore() {
-        // Implement score drawing logic here
-    }
-
-    @Override
-    public void drawTimer() {
-        // Implement timer drawing logic here
     }
 
 
@@ -141,7 +133,7 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawPlayer(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#FFFF00");
+        drawCharacter(position.getX(), position.getY(), 'H', "#30503A");
     }
 
     @Override
@@ -176,8 +168,28 @@ public class LanternaGUI implements GUI {
         int width = invertControllerBarrier.getWidth();
 
         for (int i = 0; i < width; i++){
-            drawCharacter(invertControllerBarrier.getPosition().getX() + i, invertControllerBarrier.getPosition().getY(), 'x', "#CC8899");
+            drawCharacter(invertControllerBarrier.getPosition().getX() + i, invertControllerBarrier.getPosition().getY(), '@', "#CC8899");
         }
+    }
+
+    @Override
+    public void drawClockPowerUp(ClockPowerup clockPowerup) {
+        drawCharacter(clockPowerup.getPosition().getX(), clockPowerup.getPosition().getY(), 'C', "#00FFFF");
+    }
+
+    @Override
+    public void drawMissilePowerUp(MissilePowerup missilePowerup) {
+        drawCharacter(missilePowerup.getPosition().getX(), missilePowerup.getPosition().getY(), 'M', "#FF0000");
+    }
+
+    @Override
+    public void drawStarPowerUp(StarPowerup starPowerup) {
+        drawCharacter(starPowerup.getPosition().getX(), starPowerup.getPosition().getY(), 'S', "#FFFF00");
+    }
+
+    @Override
+    public void drawSlowmoPowerUp(SlowmoPowerup slowmoPowerup) {
+        drawCharacter(slowmoPowerup.getPosition().getX(), slowmoPowerup.getPosition().getY(), 'T', "#FFA500");
     }
 
 

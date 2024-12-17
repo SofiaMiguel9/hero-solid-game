@@ -5,6 +5,10 @@ import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.InvertContr
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.ClockPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.MissilePowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.SlowmoPowerup;
+import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.StarPowerup;
 import com.SofiaMiguel9.projeto.model.game.elements.Player;
 import com.SofiaMiguel9.projeto.model.game.elements.Wall;
 
@@ -107,6 +111,35 @@ public class Arena {
         InvertControllerBarrier invertControllerBarrier = new InvertControllerBarrier(new Position(x, 0), 1, bwidth);
         fallingElementList.add(invertControllerBarrier);
 
+    }
+
+    public void spawnMissilePowerup() {
+        Random rand = new Random();
+        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        MissilePowerup missilePowerup = new MissilePowerup(new Position(x, 0), 1);
+        fallingElementList.add(missilePowerup);
+    }
+
+    public void spawnClockPowerup() {
+        Random rand = new Random();
+        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        ClockPowerup clockPowerup = new ClockPowerup(new Position(x, 0), 1);
+        fallingElementList.add(clockPowerup);
+    }
+
+
+    public void spawnSlowmoPowerup() {
+        Random rand = new Random();
+        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        SlowmoPowerup slowmoPowerup = new SlowmoPowerup(new Position(x, 0),1);
+        fallingElementList.add(slowmoPowerup);
+    }
+
+    public void spawnStarPowerup() {
+        Random rand = new Random();
+        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        StarPowerup starPowerup = new StarPowerup(new Position(x,0),1);
+        fallingElementList.add(starPowerup);
     }
 
 
