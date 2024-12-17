@@ -21,6 +21,9 @@ public class Arena {
     private int timer;
     private int score;
 
+    private boolean isControlInverted;  // Flag for control inversion
+    private long invertTimer;  // Timer for control inversion duration
+
     private List<FallingElement> fallingElementList = new ArrayList<>();
     private List<Wall> walls;
 
@@ -29,6 +32,8 @@ public class Arena {
         this.height = height;
         this.timer = timer;
         this.score = score;
+        this.isControlInverted = false;
+        this.invertTimer = 0;
     }
 
     // Getters
@@ -78,6 +83,30 @@ public class Arena {
                 return false;
         }
         return true;
+    }
+
+    public boolean isControlInverted() {
+        return isControlInverted;
+    }
+
+    public long getInvertTimer() {
+        return invertTimer;
+    }
+
+    public void setInvertTimer(long invertTimer) {
+        this.invertTimer = invertTimer;
+    }
+
+
+    public void setControlInverted(boolean controlInverted) {
+        this.isControlInverted = controlInverted;
+    }
+
+    public void decreaseInvertTimer(long amount) {
+        invertTimer -= amount;
+        if (invertTimer <= 0) {
+            isControlInverted = false;  // Reset inversion after the timer expires
+        }
     }
 
 
@@ -198,18 +227,31 @@ public class Arena {
                 // Barriers
                 if (fallingElement instanceof WallBarrier ||
                         fallingElement instanceof SpikeBarrier ||
-                        fallingElement instanceof InvertControllerBarrier) {
+                        fallingElement instanceof InvertControllerBarrier)
+                         {
                     if (player.hasShield()) {
                         System.out.println("Shield absorbed the collision!");
                     } else {
                         if (fallingElement instanceof SpikeBarrier) {
                             decreaseTimer(30);
-                        } else {
+                            
+                        } else if (fallingElement instanceof InvertControllerBarrier){
+                            decreaseTimer(15);
+                            System.out.println("Inversion Controller hit! Inverting controls...");
+                            isControlInverted = true;
+                            invertTimer = 5000; // For example, the inversion lasts for 5 seconds
+                            toRemove.add(fallingElement);  // Remove the barrier after collision
+                            continue;
+                        }
+
+                        else {
                             decreaseTimer(15);
                         }
                     }
                     toRemove.add(fallingElement);
                 }
+                
+
                 if (fallingElement instanceof ClockPowerup) {
                     if (fallingElement.collidesWith(player)) {
                         System.out.println("Clock Powerup collected!");

@@ -38,7 +38,6 @@ public class Game {
             state.step(this, gui, deltaTime);
             // Atualiza a interface gráfica
             gui.refresh();
-
             // Pequena pausa para controlar a taxa de frames
             try {
                 Thread.sleep(120);

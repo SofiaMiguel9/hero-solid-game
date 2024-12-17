@@ -33,13 +33,26 @@ public class PlayerController extends GameController {
 
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        if (action == GUI.ACTION.LEFT) {
-            movePlayerLeft();
-
+    public void step(Game game, GUI.ACTION action, long time) {
+        // Handle control inversion timer in Arena
+        if (getModel().getInvertTimer() > 0) {
+            getModel().decreaseInvertTimer(time);
         }
-        if (action == GUI.ACTION.RIGHT) {
-            movePlayerRight();
+
+        // If controls are inverted, swap the left and right actions
+        if (getModel().isControlInverted()) {
+            if (action == GUI.ACTION.LEFT) {
+                movePlayerRight();  // Inverted controls: left -> right
+            } else if (action == GUI.ACTION.RIGHT) {
+                movePlayerLeft();  // Inverted controls: right -> left
+            }
+        } else {
+            // Normal control behavior
+            if (action == GUI.ACTION.LEFT) {
+                movePlayerLeft();
+            } else if (action == GUI.ACTION.RIGHT) {
+                movePlayerRight();
+            }
         }
     }
 }
