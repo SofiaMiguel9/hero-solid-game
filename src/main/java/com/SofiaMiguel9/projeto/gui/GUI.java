@@ -34,7 +34,7 @@ public interface GUI {
     void drawSpikeBarrier(SpikeBarrier spikeBarrier);
 
 
-    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT};
+    enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT, USE_POWERUP};
 
 
 

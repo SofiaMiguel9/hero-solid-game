@@ -22,22 +22,18 @@ import java.net.URL;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
-
-    public LanternaGUI(Screen screen) {
-        this.screen = screen;
-    }
+    private final TextGraphics textGraphics;
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
-        // Carregar a nova fonte genérica
+        // Carrega a fonte NotoSansMono e aplica ao terminal
         AWTTerminalFontConfiguration fontConfig = loadFont("fonts/NotoSansMono.ttf", 25);
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
+        this.textGraphics = screen.newTextGraphics();
     }
 
     private Screen createScreen(Terminal terminal) throws IOException {
-        final Screen screen;
-        screen = new TerminalScreen(terminal);
-
+        Screen screen = new TerminalScreen(terminal);
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();
@@ -47,22 +43,20 @@ public class LanternaGUI implements GUI {
     private Terminal createTerminal(int width, int height, AWTTerminalFontConfiguration fontConfig) throws IOException {
         TerminalSize terminalSize = new TerminalSize(width, height + 1);
         DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
-                .setInitialTerminalSize(terminalSize);
-        terminalFactory.setForceAWTOverSwing(true);
-        terminalFactory.setTerminalEmulatorFontConfiguration(fontConfig);
-        Terminal terminal = terminalFactory.createTerminal();
-        return terminal;
+                .setInitialTerminalSize(terminalSize)
+                .setTerminalEmulatorFontConfiguration(fontConfig)
+                .setForceAWTOverSwing(true); // Força o uso de AWT para o terminal
+        return terminalFactory.createTerminal();
     }
 
     private AWTTerminalFontConfiguration loadFont(String fontPath, float size) throws FontFormatException, IOException {
-        // Carregar a fonte do diretório resources
         URL resource = getClass().getClassLoader().getResource(fontPath);
         if (resource == null) {
             throw new IOException("Font file not found in classpath: " + fontPath);
         }
 
         try (InputStream fontStream = resource.openStream()) {
-            Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream).deriveFont(Font.PLAIN, size);
+            Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream).deriveFont(size);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(font);
             return AWTTerminalFontConfiguration.newInstance(font);
@@ -84,6 +78,11 @@ public class LanternaGUI implements GUI {
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
 
+        // Nova tecla 'M' para ativar o MissilePowerup
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'm') {
+            return ACTION.USE_POWERUP;
+        }
+
         return ACTION.NONE;
     }
 
@@ -104,61 +103,41 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawText(Position position, String text, String color) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(position.getX(), position.getY(), text);
+        textGraphics.setForegroundColor(TextColor.Factory.fromString(color));
+        textGraphics.putString(position.getX(), position.getY(), text);
     }
-
 
     @Override
     public void drawScore() {
-        // Implement score drawing logic here
+        // Implementação futura
     }
 
     @Override
     public void drawTimer() {
-        // Implement timer drawing logic here
-    }
-
-
-    public void drawCharacter(int x, int y, char c, String color) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(x,y,""+ c);
+        // Implementação futura
     }
 
     @Override
     public void drawPlayer(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#FFFF00");
+        drawText(position, "H", "#FFFF00");
     }
 
     @Override
     public void drawWall(Position position) {
-        drawCharacter(position.getX(), position.getY(), '#', "#FFFFFF");
+        drawText(position, "#", "#FFFFFF");
     }
 
     @Override
     public void drawWallBarrier(WallBarrier wallBarrier) {
-        // Get the width of the barrier from the WallBarrier object
-        int width = wallBarrier.getWidth();
-
-        // Draw the barrier horizontally, covering the specified width
-        for (int i = 0; i < width; i++) {
-            drawCharacter(wallBarrier.getPosition().getX() + i, wallBarrier.getPosition().getY(), '-', "#FFFFFF");
+        for (int i = 0; i < wallBarrier.getWidth(); i++) {
+            drawText(new Position(wallBarrier.getPosition().getX() + i, wallBarrier.getPosition().getY()), "-", "#FFFFFF");
         }
     }
 
     @Override
     public void drawSpikeBarrier(SpikeBarrier spikeBarrier) {
-        // Get the width of the barrier from the WallBarrier object
-        int width = spikeBarrier.getWidth();
-
-        // Draw the barrier horizontally, covering the specified width
-        for (int i = 0; i < width; i++) {
-            drawCharacter(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY(), '*', "#898989");
+        for (int i = 0; i < spikeBarrier.getWidth(); i++) {
+            drawText(new Position(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY()), "*", "#898989");
         }
     }
-
-
 }
-

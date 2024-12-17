@@ -22,11 +22,29 @@ public class Arena {
     private List<FallingElement> fallingElementList = new ArrayList<>();
     private List<Wall> walls;
 
+    // Clock Powerup - controle de efeito
+    private boolean clockPowerupActive = false;
+    private long clockPowerupEndTime = 0;
+
+    // Construtor padrão (com parâmetros)
     public Arena(int width, int height, int timer, int score) {
         this.width = width;
         this.height = height;
         this.timer = timer;
         this.score = score;
+        this.player = new Player(new Position(width / 2, height - 2)); // Define posição inicial do player
+        this.walls = new ArrayList<>();
+    }
+
+
+    // Construtor vazio (valores padrão)
+    public Arena() {
+        this.width = 20;
+        this.height = 20;
+        this.timer = 60;  // Timer padrão (60 segundos)
+        this.score = 0;   // Score inicial
+        this.player = new Player(); // Inicializa o jogador
+        this.walls = new ArrayList<>();
     }
 
     // Getters
@@ -58,11 +76,9 @@ public class Arena {
         }
     }
 
-
     public void increaseScore(int amount) {
         score += amount;
     }
-
 
     public boolean isEmpty(Position position) {
         for (Wall wall : walls) {
@@ -72,19 +88,15 @@ public class Arena {
         return true;
     }
 
-
+    // Spawna barreiras
     public void spawnWallBarrier() {
         Random rand = new Random();
-
-        // Ensure the barrier fits within the arena horizontally
         int bwidth = rand.nextInt(14) + 1;
         int x = rand.nextInt(width - bwidth);
         if (x + bwidth > width) {
             x = width - bwidth;
         }
-        int speed = 1;
-
-        WallBarrier wallBarrier = new WallBarrier(new Position(x, 0), speed, bwidth);
+        WallBarrier wallBarrier = new WallBarrier(new Position(x, 0), 1, bwidth);
         fallingElementList.add(wallBarrier);
     }
 
@@ -93,31 +105,40 @@ public class Arena {
         int bwidth = rand.nextInt(14) + 1;
         int x = rand.nextInt(width - bwidth);
         if (x + bwidth > width) {
-            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
+            x = width - bwidth;
         }
         SpikeBarrier spikeBarrier = new SpikeBarrier(new Position(x, 0), 1, bwidth);
         fallingElementList.add(spikeBarrier);
-
     }
 
-
-
+    // Atualiza os elementos em queda
     public void updateFallingElements() {
         for (FallingElement fallingElement : fallingElementList) {
-            fallingElement.update(); // Update each falling element's position
+            fallingElement.update();
         }
         removeOffscreenElements();
     }
 
-
     public void removeOffscreenElements() {
         List<FallingElement> toRemove = new ArrayList<>();
         for (FallingElement element : fallingElementList) {
-            if (element.getPosition().getY() > height-2) {
-                toRemove.add(element); // Mark for removal
+            if (element.getPosition().getY() > height - 2) {
+                toRemove.add(element);
             }
         }
-        fallingElementList.removeAll(toRemove); // Remove the offscreen elements
+        fallingElementList.removeAll(toRemove);
     }
 
+    // Métodos do Clock Powerup
+    public void activateClockPowerup() {
+        this.clockPowerupActive = true;
+        this.clockPowerupEndTime = System.currentTimeMillis() + 15000; // Efeito por 15 segundos
+    }
+
+    public boolean isClockPowerupActive() {
+        if (clockPowerupActive && System.currentTimeMillis() > clockPowerupEndTime) {
+            clockPowerupActive = false;
+        }
+        return clockPowerupActive;
+    }
 }
