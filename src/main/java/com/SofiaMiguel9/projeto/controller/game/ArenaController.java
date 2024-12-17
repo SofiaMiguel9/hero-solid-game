@@ -17,7 +17,7 @@ public class ArenaController extends GameController {
     private long lastSpawnTime = 0; // Track the last spawn time
     private double spawnCooldown = 2000; // Starting cooldown for spawning elements
     private final long timerDecrementInterval = 1000;
-    private final double MIN_SPAWN_COOLDOWN = 100; // Minimum spawn cooldown for difficulty cap
+    private final double MIN_SPAWN_COOLDOWN = 200; // Minimum spawn cooldown for difficulty cap
 
     public ArenaController(Arena arena) {
         super(arena);
