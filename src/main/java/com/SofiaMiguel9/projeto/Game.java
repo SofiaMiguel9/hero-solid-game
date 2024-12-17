@@ -41,7 +41,7 @@ public class Game {
 
             // Pequena pausa para controlar a taxa de frames
             try {
-                Thread.sleep(120);
+                Thread.sleep(100);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt(); // Restaura o status interrompido
             }

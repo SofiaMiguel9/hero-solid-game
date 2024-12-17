@@ -191,7 +191,7 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawShieldPowerUp(ShieldPowerup shieldPowerup) {
-        drawCharacter(shieldPowerup.getPosition().getX(), shieldPowerup.getPosition().getY(), 'S', "#11114E");
+        drawCharacter(shieldPowerup.getPosition().getX(), shieldPowerup.getPosition().getY(), 'S', "#1245A8");
     }
 
 

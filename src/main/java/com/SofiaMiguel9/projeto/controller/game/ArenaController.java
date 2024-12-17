@@ -3,7 +3,6 @@ package com.SofiaMiguel9.projeto.controller.game;
 import com.SofiaMiguel9.projeto.Game;
 import com.SofiaMiguel9.projeto.gui.GUI;
 import com.SofiaMiguel9.projeto.model.game.arena.Arena;
-import com.SofiaMiguel9.projeto.model.game.elements.Factory.FallingElement;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
 import com.SofiaMiguel9.projeto.state.MenuState;
 
@@ -14,9 +13,9 @@ public class ArenaController extends GameController {
     private long lastTimerDecrementTime = 0;
     private final PlayerController playerController;
     private long lastSpawnTime = 0; // Track the last spawn time
-    private final double spawnCooldown = 2000;
+    private double spawnCooldown = 2000; // Starting cooldown for spawning elements
     private final long timerDecrementInterval = 1000;
-    private double difficulty;
+    private final double MIN_SPAWN_COOLDOWN = 500; // Minimum spawn cooldown for difficulty cap
 
     public ArenaController(Arena arena) {
         super(arena);
@@ -39,59 +38,79 @@ public class ArenaController extends GameController {
 
         // Decrease timer at regular intervals
         if (currentTime - lastTimerDecrementTime >= timerDecrementInterval) {
-            getModel().decreaseTimer(1);  // Regular timer decrement (every second)
+            getModel().decreaseTimer(1);
             lastTimerDecrementTime = currentTime;
         }
 
-        // Spawn barriers at regular intervals
+        // Dynamically adjust spawn cooldown based on score
+        updateSpawnCooldown();
+
+        // Spawn barriers and power-ups at regular intervals
         if (currentTime - lastSpawnTime >= spawnCooldown) {
             spawnRandomFallingElement();
             lastSpawnTime = currentTime;
         }
 
         // Check for collisions (barriers hitting the player)
-        getModel().checkCollisions();  // This is where the timer should decrease on collision
+        getModel().checkCollisions();
 
         // Update falling elements (move them and remove offscreen)
         getModel().updateFallingElements();
     }
 
-    // Separate method for spawning random barriers
+    // Adjust the spawn cooldown based on the player's score
+    private void updateSpawnCooldown() {
+        int score = getModel().getScore();
+
+        // Example formula: Reduce spawn cooldown as score increases
+        // Starts at 2000ms, decreases linearly but stops at MIN_SPAWN_COOLDOWN
+        spawnCooldown = Math.max(MIN_SPAWN_COOLDOWN, 2000 - (score*5));
+
+        System.out.println("Current score: " + score + ", Spawn Cooldown: " + spawnCooldown + "ms"); // Debugging output
+    }
+
+    // Separate method for spawning random barriers and power-ups
     private void spawnRandomFallingElement() {
         Arena arena = getModel();
         Random rand = new Random();
-        int choice = rand.nextInt(11); // Random number between 0-9
-        switch (choice) {
-            // Barriers (more frequent)
-            case 0:
-            case 1:
-            case 2:
-                arena.spawnWallBarrier();
-                break;
-            case 3:
-            case 4:
-                arena.spawnSpikeBarrier();
-                break;
-            case 5:
-                arena.spawnInvertControllerBarrier();
-                break;
+        int spawnChance = rand.nextInt(100); // Generate a random number between 0 and 99
 
-            // Power-ups (rarer)
-            case 6:
-                arena.spawnMissilePowerup();
-                break;
-            case 7:
-                arena.spawnClockPowerup();
-                break;
-            case 8:
-                arena.spawnSlowmoPowerup();
-                break;
-            case 9:
-                arena.spawnStarPowerup();
-                break;
-            case 10:
-                arena.spawnShieldPowerup();
-                break;
+        // 10% chance for Power-ups (spawnChance between 0 and 9)
+        if (spawnChance < 15) {
+            // Spawn a random Power-up
+            int powerUpChoice = rand.nextInt(7); // Random number between 0 and 3 to choose the power-up
+            switch (powerUpChoice) {
+                case 0:
+                case 1:
+                    arena.spawnMissilePowerup();
+                    break;
+                case 2:
+                case 3:
+                    arena.spawnClockPowerup();
+                    break;
+                case 4:
+                case 5:
+                    arena.spawnSlowmoPowerup();
+                    break;
+                case 6:
+                    arena.spawnStarPowerup();
+                    break;
+            }
+        } else {
+            // 90% chance for Barriers (spawnChance between 10 and 99)
+            int barrierChoice = rand.nextInt(3); // Random number between 0 and 2 to choose the barrier
+            switch (barrierChoice) {
+                case 0:
+                    arena.spawnWallBarrier();
+                    break;
+                case 1:
+                    arena.spawnSpikeBarrier();
+                    break;
+                case 2:
+                    arena.spawnInvertControllerBarrier();
+                    break;
+            }
         }
     }
+
 }

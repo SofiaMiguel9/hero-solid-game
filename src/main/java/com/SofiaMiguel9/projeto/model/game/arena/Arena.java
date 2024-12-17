@@ -83,7 +83,7 @@ public class Arena {
 
     public void spawnWallBarrier() {
         Random rand = new Random();
-        int bwidth = rand.nextInt(14) + 1;
+        int bwidth = rand.nextInt(10) + 5;
         int x = rand.nextInt(width - bwidth);
         if (x + bwidth > width) {
             x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
@@ -94,7 +94,7 @@ public class Arena {
 
     public void spawnSpikeBarrier() {
         Random rand = new Random();
-        int bwidth = rand.nextInt(14) + 1;
+        int bwidth = rand.nextInt(10) + 5;
         int x = rand.nextInt(width - bwidth);
         if (x + bwidth > width) {
             x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
@@ -106,7 +106,7 @@ public class Arena {
 
     public void spawnInvertControllerBarrier(){
         Random rand = new Random();
-        int bwidth = rand.nextInt(14) + 1;
+        int bwidth = rand.nextInt(10) + 5;
         int x = rand.nextInt(width - bwidth);
         if (x + bwidth > width) {
             x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
@@ -203,21 +203,30 @@ public class Arena {
                         System.out.println("Shield absorbed the collision!");
                     } else {
                         if (fallingElement instanceof SpikeBarrier) {
-                            decreaseTimer(15);
+                            decreaseTimer(30);
                         } else {
-                            decreaseTimer(5);
+                            decreaseTimer(15);
                         }
                     }
                     toRemove.add(fallingElement);
                 }
-            }
-            if (fallingElement instanceof ClockPowerup) {
-                if (fallingElement.collidesWith(player)) {
-                    System.out.println("Clock Powerup collected!");
-                    increaseTimer(10); // Increase timer by 10 seconds
-                    toRemove.add(fallingElement); // Mark the Clock Powerup for removal
+                if (fallingElement instanceof ClockPowerup) {
+                    if (fallingElement.collidesWith(player)) {
+                        System.out.println("Clock Powerup collected!");
+                        increaseTimer(10); // Increase timer by 10 seconds
+                        toRemove.add(fallingElement); // Mark the Clock Powerup for removal
+                    }
+                }
+                if (fallingElement instanceof StarPowerup) {
+                    if (fallingElement.collidesWith(player)) {
+                        increaseTimer(30); // Increase timer by 10 seconds
+                        increaseScore(50);
+                        player.activateShield(150);
+                        toRemove.add(fallingElement); // Mark the Clock Powerup for removal
+                    }
                 }
             }
+
         }
         fallingElementList.removeAll(toRemove);
     }
