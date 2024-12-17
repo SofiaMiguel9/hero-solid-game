@@ -11,11 +11,11 @@ public class MenuViewer extends Viewer<Menu> {
 
     @Override
     protected void drawElements(GUI gui) {
-        gui.drawText(new Position(8,2), "********** SOLTEM A PAREDE! **********", "#0000FF");
-        gui.drawText(new Position(19, 5), "***** MENU *****", "#006400");
+        gui.drawText(new Position(8,2), "********** SOLTEM A PAREDE! **********", "#FF0000");
+        gui.drawText(new Position(18, 5), "***** MENU *****", "#006400");
 
         for (int i = 0; i < getModel().getNumberEntries(); i++){
-            gui.drawText(new Position(24, 8+i),
+            gui.drawText(new Position(21, 9+i),
                     getModel().getEntry(i),
                     getModel().isSelected(i) ? "#008000" : "#FFFFFF" );
         }

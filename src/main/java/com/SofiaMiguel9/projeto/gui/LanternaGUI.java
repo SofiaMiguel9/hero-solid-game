@@ -133,7 +133,7 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawPlayer(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#30503A");
+        drawCharacter(position.getX(), position.getY(), 'H', "#00FF00");
     }
 
     @Override

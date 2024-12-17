@@ -58,18 +58,37 @@ public class ArenaController extends GameController {
     private void spawnRandomFallingElement() {
         Arena arena = getModel();
         Random rand = new Random();
-        int choice = rand.nextInt(7); // Random number between 0-4
+        int choice = rand.nextInt(10); // Random number between 0-9
         switch (choice) {
-            case 0: arena.spawnWallBarrier(); break;
-            case 1: arena.spawnSpikeBarrier(); break;
-            case 2: arena.spawnInvertControllerBarrier(); break;
-            case 3: arena.spawnMissilePowerup(); break;
-            case 4: arena.spawnClockPowerup(); break;
-            case 5: arena.spawnSlowmoPowerup(); break;
-            case 6: arena.spawnStarPowerup(); break;
+            // Barriers (more frequent)
+            case 0:
+            case 1:
+            case 2:
+                arena.spawnWallBarrier();
+                break;
+            case 3:
+            case 4:
+                arena.spawnSpikeBarrier();
+                break;
+            case 5:
+                arena.spawnInvertControllerBarrier();
+                break;
+
+            // Power-ups (rarer)
+            case 6:
+                arena.spawnMissilePowerup();
+                break;
+            case 7:
+                arena.spawnClockPowerup();
+                break;
+            case 8:
+                arena.spawnSlowmoPowerup();
+                break;
+            case 9:
+                arena.spawnStarPowerup();
+                break;
         }
-
-
     }
+
 
 }
