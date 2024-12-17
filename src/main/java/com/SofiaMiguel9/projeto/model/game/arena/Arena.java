@@ -112,42 +112,52 @@ public class Arena {
 
     public void spawnWallBarrier() {
         Random rand = new Random();
-        int bwidth = rand.nextInt(10) + 5;
-        int x = rand.nextInt(width - bwidth);
+        int bwidth = rand.nextInt(10) + 5;  // Barrier width between 5 and 14
+        int x = rand.nextInt(width - bwidth);  // Random x position ensuring the barrier fits inside the arena width
+
+        // Debugging: Check if the barrier width exceeds the width of the arena
         if (x + bwidth > width) {
-            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
+            System.out.println("ERROR: Barrier exceeds arena bounds! x=" + x + ", bwidth=" + bwidth);
         }
-        WallBarrier wallBarrier = new WallBarrier(new Position(x,0),1,bwidth);
+
+        // Ensure the barrier fits within bounds
+        WallBarrier wallBarrier = new WallBarrier(new Position(x+1, 0), 1, bwidth-1);
         fallingElementList.add(wallBarrier);
     }
 
     public void spawnSpikeBarrier() {
         Random rand = new Random();
-        int bwidth = rand.nextInt(10) + 5;
-        int x = rand.nextInt(width - bwidth);
-        if (x + bwidth > width) {
-            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
-        }
-        SpikeBarrier spikeBarrier = new SpikeBarrier(new Position(x, 0), 1, bwidth);
-        fallingElementList.add(spikeBarrier);
+        int bwidth = rand.nextInt(10) + 5;  // Barrier width between 5 and 14
+        int x = rand.nextInt(width - bwidth);  // Random x position ensuring the barrier fits inside the arena width
 
+        // Debugging: Check if the barrier width exceeds the width of the arena
+        if (x + bwidth > width) {
+            System.out.println("ERROR: Barrier exceeds arena bounds! x=" + x + ", bwidth=" + bwidth);
+        }
+
+        // Ensure the barrier fits within bounds
+        SpikeBarrier spikeBarrier = new SpikeBarrier(new Position(x+1, 0), 1, bwidth-1);
+        fallingElementList.add(spikeBarrier);
     }
 
-    public void spawnInvertControllerBarrier(){
+    public void spawnInvertControllerBarrier() {
         Random rand = new Random();
-        int bwidth = rand.nextInt(10) + 5;
-        int x = rand.nextInt(width - bwidth);
-        if (x + bwidth > width) {
-            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
-        }
-        InvertControllerBarrier invertControllerBarrier = new InvertControllerBarrier(new Position(x, 0), 1, bwidth);
-        fallingElementList.add(invertControllerBarrier);
+        int bwidth = rand.nextInt(12)+7;  // Barrier width between 5 and 14
+        int x = rand.nextInt(width - bwidth);  // Random x position ensuring the barrier fits inside the arena width
 
+        // Debugging: Check if the barrier width exceeds the width of the arena
+        if (x + bwidth > width) {
+            System.out.println("ERROR: Barrier exceeds arena bounds! x=" + x + ", bwidth=" + bwidth);
+        }
+
+        // Ensure the barrier fits within bounds
+        InvertControllerBarrier invertControllerBarrier = new InvertControllerBarrier(new Position(x+1, 0), 1, bwidth-1);
+        fallingElementList.add(invertControllerBarrier);
     }
 
     public void spawnMissilePowerup() {
         Random rand = new Random();
-        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
+        int x = rand.nextInt(width);  // Random x position within the arena's width
         MissilePowerup missilePowerup = new MissilePowerup(new Position(x, 0), 1);
         fallingElementList.add(missilePowerup);
     }
@@ -239,7 +249,7 @@ public class Arena {
                             decreaseTimer(15);
                             System.out.println("Inversion Controller hit! Inverting controls...");
                             isControlInverted = true;
-                            invertTimer = 5000; // For example, the inversion lasts for 5 seconds
+                            invertTimer = 5000; //5 segundos invertido
                             toRemove.add(fallingElement);  // Remove the barrier after collision
                             continue;
                         }

@@ -156,7 +156,7 @@ public class LanternaGUI implements GUI {
 
         // Draw the barrier horizontally, covering the specified width
         for (int i = 0; i < width; i++) {
-            drawCharacter(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY(), '*', "#898989");
+            drawCharacter(spikeBarrier.getPosition().getX() + i, spikeBarrier.getPosition().getY(), '*', "#FF0000");
         }
     }
 
@@ -165,7 +165,7 @@ public class LanternaGUI implements GUI {
         int width = invertControllerBarrier.getWidth();
 
         for (int i = 0; i < width; i++){
-            drawCharacter(invertControllerBarrier.getPosition().getX() + i, invertControllerBarrier.getPosition().getY(), '~', "#FFC0C9");
+            drawCharacter(invertControllerBarrier.getPosition().getX() + i, invertControllerBarrier.getPosition().getY(), '~', "#7F00FF");
         }
     }
 

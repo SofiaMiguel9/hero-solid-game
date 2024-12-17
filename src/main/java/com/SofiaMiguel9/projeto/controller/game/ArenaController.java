@@ -69,35 +69,31 @@ public class ArenaController extends GameController {
         System.out.println("Current score: " + score + ", Spawn Cooldown: " + spawnCooldown + "ms"); // Debugging output
     }
 
-    // Separate method for spawning random barriers and power-ups
+
     private void spawnRandomFallingElement() {
         Arena arena = getModel();
         Random rand = new Random();
         int spawnChance = rand.nextInt(100); // Generate a random number between 0 and 99
 
-        // 10% chance for Power-ups (spawnChance between 0 and 9)
+
         if (spawnChance < 15) {
             // Spawn a random Power-up
-            int powerUpChoice = rand.nextInt(7); // Random number between 0 and 3 to choose the power-up
+            int powerUpChoice = rand.nextInt(5); // Random number between 0 and 3 to choose the power-up
             switch (powerUpChoice) {
                 case 0:
                 case 1:
-                    arena.spawnMissilePowerup();
+                    arena.spawnShieldPowerup();
                     break;
                 case 2:
                 case 3:
                     arena.spawnClockPowerup();
                     break;
                 case 4:
-                case 5:
-                    arena.spawnShieldPowerup();
-                    break;
-                case 6:
                     arena.spawnStarPowerup();
                     break;
             }
         } else {
-            // 90% chance for Barriers (spawnChance between 10 and 99)
+
             int barrierChoice = rand.nextInt(3); // Random number between 0 and 2 to choose the barrier
             switch (barrierChoice) {
                 case 0:
