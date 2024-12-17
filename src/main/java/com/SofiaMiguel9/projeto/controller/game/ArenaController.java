@@ -2,8 +2,10 @@ package com.SofiaMiguel9.projeto.controller.game;
 
 import com.SofiaMiguel9.projeto.Game;
 import com.SofiaMiguel9.projeto.gui.GUI;
+import com.SofiaMiguel9.projeto.model.GameOver.GameOver;
 import com.SofiaMiguel9.projeto.model.game.arena.Arena;
 import com.SofiaMiguel9.projeto.model.menu.Menu;
+import com.SofiaMiguel9.projeto.state.GameOverState;
 import com.SofiaMiguel9.projeto.state.MenuState;
 
 import java.io.IOException;
@@ -29,7 +31,7 @@ public class ArenaController extends GameController {
 
         // Check for game end or player quit
         if (action == GUI.ACTION.QUIT || getModel().getTimer() == 0) {
-            game.setState(new MenuState(new Menu()));
+            game.setState(new GameOverState(new GameOver(getModel().getScore())));
             return;
         }
 

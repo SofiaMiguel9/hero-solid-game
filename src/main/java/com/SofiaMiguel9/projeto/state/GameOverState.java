@@ -1,28 +1,27 @@
 package com.SofiaMiguel9.projeto.state;
 
 import com.SofiaMiguel9.projeto.Game;
+import com.SofiaMiguel9.projeto.controller.Controller;
+import com.SofiaMiguel9.projeto.controller.GameOver.GameOverController;
+import com.SofiaMiguel9.projeto.model.GameOver.GameOver;
+import com.SofiaMiguel9.projeto.viewer.GameOverViewer;
 import com.SofiaMiguel9.projeto.viewer.Viewer;
 import com.SofiaMiguel9.projeto.viewer.menu.MenuViewer;
 
-public class GameOverState extends State<Integer> {
-    private final int score;
+public class GameOverState extends State<GameOver> {
 
-    public GameOverState(int score) {
-        super(score); // Passa o score como modelo
-        this.score = score;
+
+    public GameOverState(GameOver model) {
+        super(model);
     }
 
     @Override
-    protected Viewer<Integer> getViewer() {
-        // Cria o MenuViewer de forma simplificada (se não aceita parâmetros)
-        return new MenuViewer(); // Use o construtor padrão do MenuViewer
+    protected Viewer<GameOver> getViewer() {
+        return new GameOverViewer(getModel());
     }
 
     @Override
-    public void step(Game game, long time) {
-        // Se o jogador pressionar ENTER, volta para o MenuState
-        if (game.getNextAction() == Game.ACTION.SELECT) {
-            game.setState(new MenuState());
-        }
+    protected Controller<GameOver> getController() {
+        return new GameOverController(getModel());
     }
 }
