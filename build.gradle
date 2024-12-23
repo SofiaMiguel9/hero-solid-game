@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id "net.ltgt.errorprone" version "4.1.0"
 }
 
 group = 'com.SofiaMiguel9.projeto'
@@ -15,6 +16,7 @@ dependencies {
             'lanterna', version: '3.1.2'
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    errorprone "com.google.errorprone:error_prone_core:2.30.0"
 }
 
 test {

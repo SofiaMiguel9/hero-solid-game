@@ -20,6 +20,8 @@ public class GameOverController extends Controller<GameOver> {
             case SELECT:
                 game.setState(new MenuState(new Menu()));
                 break;
+            default:
+                break;
         }
     }
 }
