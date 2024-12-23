@@ -42,8 +42,4 @@ public class StarPowerup implements FallingElement {
         return playerX == powerupX && playerY == powerupY;
     }
 
-    @Override
-    public void setPosition(int x, double y) {
-        this.position = new Position(x, (int) y); // Update the position
-    }
 }

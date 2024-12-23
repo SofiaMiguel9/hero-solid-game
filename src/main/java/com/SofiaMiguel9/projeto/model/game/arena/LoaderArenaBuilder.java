@@ -67,32 +67,4 @@ public class LoaderArenaBuilder extends ArenaBuilder {
 
         return walls;
     }
-
-
-    @Override
-    protected void spawnWallBarrier() {
-        Random rand = new Random();
-
-        // Ensure the barrier fits within the arena horizontally
-        int bwidth = rand.nextInt(14) + 1;  // Random width between 1 and 14 for the barrier
-        int x = rand.nextInt(width - bwidth);  // Ensure the barrier fits, factoring in its width
-
-        int speed = 1;  // Speed at which the barrier falls
-
-        // Double-check that the barrier's starting position does not exceed the arena bounds
-        if (x + bwidth > width) {
-            x = width - bwidth;  // Adjust x if the barrier width exceeds the arena's right edge
-        }
-
-        // Now create the wall barrier with the adjusted x and width
-        WallBarrier wallBarrier = new WallBarrier(new Position(x, 0), speed, bwidth);
-        fallingElementList.add(wallBarrier);  // Add the wall barrier to the falling elements list
-    }
-
-    @Override
-    protected void updateFallingElements() {
-        for (FallingElement fallingElement : fallingElementList) {
-            fallingElement.update(); // Update each falling element's position
-        }
-    }
 }

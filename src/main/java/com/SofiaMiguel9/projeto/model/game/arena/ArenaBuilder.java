@@ -34,8 +34,4 @@ public abstract class ArenaBuilder {
 
     protected abstract int getInitialTimer();
 
-    protected abstract void spawnWallBarrier();
-
-    protected abstract void updateFallingElements();
-
 }

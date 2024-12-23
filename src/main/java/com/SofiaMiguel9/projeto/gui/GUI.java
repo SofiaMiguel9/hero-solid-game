@@ -7,7 +7,6 @@ import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.SpikeBarrie
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.Barriers.WallBarrier;
 import com.SofiaMiguel9.projeto.model.game.elements.Factory.PowerUps.*;
 import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.ClockPowerupViewer;
-import com.SofiaMiguel9.projeto.viewer.game.FallingElementViewer.PowerUpsViewer.MissilePowerupViewer;
 
 import java.io.IOException;
 
@@ -37,11 +36,7 @@ public interface GUI {
 
     void drawClockPowerUp(ClockPowerup clockPowerup);
 
-    void drawMissilePowerUp(MissilePowerup missilePowerup);
-
     void drawStarPowerUp(StarPowerup starPowerup);
-
-    void drawSlowmoPowerUp(SlowmoPowerup slowmoPowerup);
 
     void drawShieldPowerUp(ShieldPowerup shieldPowerup);
 

@@ -49,8 +49,5 @@ public class SpikeBarrier implements FallingElement {
         return false; // No collision
     }
 
-    @Override
-    public void setPosition(int x, double y) {
-        this.position = new Position(x, (int) y); // Update the position
-    }
+
 }

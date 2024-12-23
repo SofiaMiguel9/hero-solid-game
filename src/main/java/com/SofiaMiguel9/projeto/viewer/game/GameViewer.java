@@ -45,14 +45,9 @@ public class GameViewer extends  Viewer<Arena> {
             } else if (fallingElement instanceof InvertControllerBarrier) {
                 drawInvertControllerBarrier(gui, (InvertControllerBarrier) fallingElement);
 
-            } else if (fallingElement instanceof MissilePowerup){
-                drawMissilePowerup(gui, (MissilePowerup) fallingElement);
 
             } else if (fallingElement instanceof ClockPowerup){
                 drawClockPowerup(gui, (ClockPowerup) fallingElement);
-
-            } else if (fallingElement instanceof SlowmoPowerup){
-                drawSlowmoPowerup(gui, (SlowmoPowerup) fallingElement);
 
             } else if (fallingElement instanceof StarPowerup){
                 drawStarPowerup(gui, (StarPowerup) fallingElement);
@@ -85,13 +80,6 @@ public class GameViewer extends  Viewer<Arena> {
         new ClockPowerupViewer().draw(clockPowerup,gui);
     }
 
-    private void drawMissilePowerup(GUI gui, MissilePowerup missilePowerup){
-        new MissilePowerupViewer().draw(missilePowerup,gui);
-    }
-
-    private void drawSlowmoPowerup(GUI gui, SlowmoPowerup slowmoPowerup){
-        new SlowmoPowerupViewer().draw(slowmoPowerup,gui);
-    }
 
     private void drawStarPowerup(GUI gui, StarPowerup starPowerup){
         new StarPowerupViewer().draw(starPowerup,gui);

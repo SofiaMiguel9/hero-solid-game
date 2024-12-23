@@ -8,5 +8,4 @@ public interface FallingElement {
     Position getPosition();
     int getSpeed();
     boolean collidesWith(Player player);
-    void setPosition(int x, double y);
 }

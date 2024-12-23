@@ -36,9 +36,6 @@ public class Arena {
         this.invertTimer = 0;
     }
 
-    // Getters
-    public int getHeight() { return height; }
-
     public int getWidth() { return width; }
 
     public Player getPlayer() { return player; }
@@ -53,8 +50,6 @@ public class Arena {
 
     // Setters
     public void setPlayer(Player player) { this.player = player; }
-
-    public void setFallingElementList(List<FallingElement> fallingElementList) { this.fallingElementList = fallingElementList; }
 
     public void setWalls(List<Wall> walls) { this.walls = walls; }
 
@@ -91,15 +86,6 @@ public class Arena {
 
     public long getInvertTimer() {
         return invertTimer;
-    }
-
-    public void setInvertTimer(long invertTimer) {
-        this.invertTimer = invertTimer;
-    }
-
-
-    public void setControlInverted(boolean controlInverted) {
-        this.isControlInverted = controlInverted;
     }
 
     public void decreaseInvertTimer(long amount) {
@@ -155,13 +141,6 @@ public class Arena {
         fallingElementList.add(invertControllerBarrier);
     }
 
-    public void spawnMissilePowerup() {
-        Random rand = new Random();
-        int x = rand.nextInt(width);  // Random x position within the arena's width
-        MissilePowerup missilePowerup = new MissilePowerup(new Position(x, 0), 1);
-        fallingElementList.add(missilePowerup);
-    }
-
     public void spawnClockPowerup() {
         Random rand = new Random();
         int x = rand.nextInt(width-2)+1;  // Random x position within the arena's width
@@ -169,13 +148,6 @@ public class Arena {
         fallingElementList.add(clockPowerup);
     }
 
-
-    /*public void spawnSlowmoPowerup() {
-        Random rand = new Random();
-        int x = rand.nextInt(width-1)+1;  // Random x position within the arena's width
-        SlowmoPowerup slowmoPowerup = new SlowmoPowerup(new Position(x, 0),1);
-        fallingElementList.add(slowmoPowerup);
-    }*/
 
     public void spawnStarPowerup() {
         Random rand = new Random();
