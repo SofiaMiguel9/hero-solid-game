@@ -15,11 +15,6 @@ public class Player extends Element {
         super(new Position(0, 0)); // Default position
     }
 
-    // Check for collisions
-    public boolean collidesWith(FallingElement element) {
-        return element.getPosition().equals(this.getPosition());
-    }
-
     // Activate the shield for a given duration (in ticks)
     public void activateShield(int duration) {
         this.hasShield = true;

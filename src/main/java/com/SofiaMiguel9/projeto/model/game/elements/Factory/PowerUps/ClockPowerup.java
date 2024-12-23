@@ -43,8 +43,4 @@ public class ClockPowerup implements FallingElement {
     }
 
 
-    @Override
-    public void setPosition(int x, double y) {
-        this.position = new Position(x, (int) y); // Update the position
-    }
 }

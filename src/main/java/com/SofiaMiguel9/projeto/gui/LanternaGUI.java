@@ -26,10 +26,6 @@ import java.net.URL;
 public class LanternaGUI implements GUI {
     private final Screen screen;
 
-    public LanternaGUI(Screen screen) {
-        this.screen = screen;
-    }
-
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
         AWTTerminalFontConfiguration fontConfig = loadFiraMonoFont();
         Terminal terminal = createTerminal(width, height, fontConfig);
@@ -175,18 +171,8 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
-    public void drawMissilePowerUp(MissilePowerup missilePowerup) {
-        drawCharacter(missilePowerup.getPosition().getX(), missilePowerup.getPosition().getY(), 'M', "#FF0000");
-    }
-
-    @Override
     public void drawStarPowerUp(StarPowerup starPowerup) {
         drawCharacter(starPowerup.getPosition().getX(), starPowerup.getPosition().getY(), '!', "#FFFF00");
-    }
-
-    @Override
-    public void drawSlowmoPowerUp(SlowmoPowerup slowmoPowerup) {
-        drawCharacter(slowmoPowerup.getPosition().getX(), slowmoPowerup.getPosition().getY(), 'T', "#FFA500");
     }
 
     @Override
