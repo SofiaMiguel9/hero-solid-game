@@ -36,10 +36,6 @@ public class MenuController extends Controller<Menu> {
                     game.setState(new GameState(new LoaderArenaBuilder(20,17).createArena()));
                 }
                 break;
-            case LEFT:
-            case RIGHT:
-            case QUIT:
-                break;
             default:
                 break;
         }
