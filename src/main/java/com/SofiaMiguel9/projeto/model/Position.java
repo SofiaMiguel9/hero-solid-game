@@ -1,5 +1,7 @@
 package com.SofiaMiguel9.projeto.model;
 
+import java.util.Objects;
+
 public class Position {
     private final int x;
     private final int y;
@@ -34,8 +36,13 @@ public class Position {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (!(obj instanceof Position)) return false;
         Position position = (Position) obj;
         return x == position.x && y == position.y;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y); // Generates a hash code using x and y
     }
 }

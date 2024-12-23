@@ -14,8 +14,6 @@ public class LoaderArenaBuilder extends ArenaBuilder {
     private final int width;
     private final int height;
 
-    private final List<FallingElement> fallingElementList = new ArrayList<>();
-
     public LoaderArenaBuilder(int width, int height) {
         this.width = width;
         this.height = height;

@@ -35,6 +35,9 @@ public class MenuController extends Controller<Menu> {
                 if (getModel().isSelectedStart()) {
                     game.setState(new GameState(new LoaderArenaBuilder(20,17).createArena()));
                 }
+                break;
+            default:
+                break;
         }
 
     }

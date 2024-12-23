@@ -28,6 +28,8 @@ public class GuideController extends Controller<Guide> {
             case SELECT:
                 game.setState(new MenuState(new Menu()));
                 break;
+            default:
+                break;
         }
     }
 
