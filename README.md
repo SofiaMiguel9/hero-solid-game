@@ -13,7 +13,6 @@
 
 **5. Unit Tests**
 
-**6. Planned unit tests**
 
 ---
 ## Introduction

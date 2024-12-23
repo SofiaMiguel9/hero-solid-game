@@ -38,6 +38,11 @@ public class Arena {
 
     public int getWidth() { return width; }
 
+    public int getHeight() {
+        return height;
+    }
+
+
     public Player getPlayer() { return player; }
 
     public int getTimer() { return timer; }

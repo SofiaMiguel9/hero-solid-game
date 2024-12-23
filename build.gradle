@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'application'
     id "net.ltgt.errorprone" version "4.1.0"
+
 }
 
 group = 'com.SofiaMiguel9.projeto'
@@ -12,12 +13,22 @@ repositories {
 }
 
 dependencies {
-    implementation group: 'com.googlecode.lanterna', name:
-            'lanterna', version: '3.1.2'
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Lanterna for terminal-based UI
+    implementation group: 'com.googlecode.lanterna', name: 'lanterna', version: '3.1.2'
+
+    // JUnit 5 dependencies (updated to 5.9.1)
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.9.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.1'
+
+    // Mockito for mocking
+    testImplementation 'org.mockito:mockito-core:5.7.0'  // Use the latest version
+
+
+    // Error Prone for static code analysis
     errorprone "com.google.errorprone:error_prone_core:2.30.0"
 }
+
 
 test {
     useJUnitPlatform()
