@@ -177,7 +177,7 @@ The Strategy Pattern allows us to separate and encapsulate different behaviors, 
 
 ---
 ### **UML diagram:**
-![Class Uml with Patterns](images/ldts.uml.png)                                                                                            
+![Class Uml with Patterns](images/final_uml.png)                                                                                            
 
 
 ---
