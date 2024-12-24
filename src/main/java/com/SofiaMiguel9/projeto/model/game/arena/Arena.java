@@ -104,7 +104,8 @@ public class Arena {
     public void spawnWallBarrier() {
         Random rand = new Random();
         int bwidth = rand.nextInt(10) + 5;  // Barrier width between 5 and 14
-        int x = rand.nextInt(width - bwidth);  // Random x position ensuring the barrier fits inside the arena width
+        int x = rand.nextInt(Math.max(1, width - bwidth));  // Ensure this doesn't go negative
+
 
         // Debugging: Check if the barrier width exceeds the width of the arena
         if (x + bwidth > width) {
@@ -119,7 +120,7 @@ public class Arena {
     public void spawnSpikeBarrier() {
         Random rand = new Random();
         int bwidth = rand.nextInt(10) + 5;  // Barrier width between 5 and 14
-        int x = rand.nextInt(width - bwidth);  // Random x position ensuring the barrier fits inside the arena width
+        int x = rand.nextInt(Math.max(1, width - bwidth));  // Ensure this doesn't go negative
 
         // Debugging: Check if the barrier width exceeds the width of the arena
         if (x + bwidth > width) {
@@ -134,7 +135,7 @@ public class Arena {
     public void spawnInvertControllerBarrier() {
         Random rand = new Random();
         int bwidth = rand.nextInt(12)+7;  // Barrier width between 5 and 14
-        int x = rand.nextInt(width - bwidth);  // Random x position ensuring the barrier fits inside the arena width
+        int x = rand.nextInt(Math.max(1, width - bwidth));  // Ensure this doesn't go negative
 
         // Debugging: Check if the barrier width exceeds the width of the arena
         if (x + bwidth > width) {
