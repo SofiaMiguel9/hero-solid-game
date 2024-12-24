@@ -201,4 +201,4 @@ The Strategy Pattern allows us to separate and encapsulate different behaviors, 
 ---
 
 ### *Coverage Report*
-![img.png](img.png)
+![img.png](images/Tests.png)
