@@ -202,3 +202,10 @@ The Strategy Pattern allows us to separate and encapsulate different behaviors, 
 
 ### *Coverage Report*
 ![img.png](images/Tests.png)
+
+
+### AUTO-AVALIAÇÃO
+
+- Sofia: 33.3%
+- Santiago: 33.3%
+- Miguel: 33.3%
